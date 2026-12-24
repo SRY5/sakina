@@ -410,7 +410,55 @@ body[data-theme="dark"] .qv-frame .ayah-mark,body[data-theme="layl"] .qv-frame .
 
 /* ===== نوع الخط ===== */
 .font-options{display:flex;gap:6px;flex-wrap:wrap}
+
+/* ===== v7: ساعات، تقويم، مساجد، صلة الرحم، أسماء، مصحف ===== */
+.cal-mode{display:flex;background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:4px;margin-bottom:10px}
+.cal-mode button{flex:1;border:none;background:transparent;padding:8px;border-radius:10px;font-weight:700;color:var(--muted);font-family:var(--font);cursor:pointer}
+.cal-mode button.on{background:var(--primary);color:#fff}
+#mapBox{height:320px;border-radius:24px;overflow:hidden;border:1.5px solid #C8A96A;box-shadow:var(--shadow);margin-bottom:12px;position:relative;background:var(--soft)}
+.mp-pin{width:36px;height:36px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:linear-gradient(135deg,#F5D98B,#C8A96A);border:2px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.35);position:relative}
+.mp-pin::after{content:"🕌";position:absolute;inset:0;display:grid;place-items:center;transform:rotate(45deg);font-size:16px}
+.mp-user{width:18px;height:18px;border-radius:50%;background:#2563EB;border:3px solid #fff;animation:mpp 2s infinite}
+@keyframes mpp{0%{box-shadow:0 0 0 0 rgba(37,99,235,.6)}70%{box-shadow:0 0 0 14px rgba(37,99,235,0)}100%{box-shadow:0 0 0 0 rgba(37,99,235,0)}}
+.mq-head{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin:4px 2px 8px}
+.mq-row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:12px;margin-bottom:9px;box-shadow:var(--shadow);cursor:pointer}
+.mq-row.on{border-color:#C8A96A;box-shadow:0 0 0 2px rgba(200,169,106,.35)}
+.mq-rank{width:30px;height:30px;border-radius:10px;background:var(--soft);color:var(--primary);display:grid;place-items:center;font-weight:800;font-size:13px;flex-shrink:0}
+.mq-info{flex:1;min-width:0}
+.mq-info h4{font-size:13.5px;margin-bottom:2px}
+.mq-info p{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mq-dist{font-size:11px;font-weight:700;color:var(--primary)}
+.mq-go{width:40px;height:40px;border-radius:14px;background:var(--primary);color:#fff;display:grid;place-items:center;text-decoration:none;font-size:18px;flex-shrink:0}
+.silah-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.ss-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:10px;text-align:center}
+.ss-box b{display:block;font-size:18px;color:var(--primary)}
+.ss-box span{font-size:10.5px;color:var(--muted)}
+.rel-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:14px;margin-bottom:10px;box-shadow:var(--shadow)}
+.rel-top{display:flex;gap:10px;align-items:center}
+.rel-av{width:44px;height:44px;border-radius:50%;background:var(--soft);color:var(--primary);display:grid;place-items:center;font-weight:800;font-size:17px;flex-shrink:0}
+.rel-meta{flex:1;min-width:0}
+.rel-meta h4{font-size:14px}
+.rel-meta p{font-size:11px;color:var(--muted)}
+.rel-status{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:50px;display:inline-block;margin-top:4px}
+.st-good{background:#D1FAE5;color:#065F46}
+.st-warn{background:#FEF3C7;color:#92400E}
+.st-bad{background:#FFE4E6;color:#9F1239}
+.rel-actions{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.rel-actions button{flex:1;min-width:64px;padding:8px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:12px;font-weight:700;font-family:var(--font);cursor:pointer}
+.rel-actions button.ok{background:var(--primary);color:#fff;border-color:var(--primary)}
+.nd-explain{font-size:14px;line-height:2;background:var(--soft);border-radius:16px;padding:14px;margin-top:10px}
+#s-quran.screen.active{position:fixed;inset:0;z-index:60;overflow-y:auto;background:var(--bg);padding:0}
+#s-quran.screen.active .qv{padding:0 0 40px;min-height:100%}
+#s-quran.screen.active .qv-head,#s-quran.screen.active .qv-controls,#s-quran.screen.active .q-bottom,#s-quran.screen.active .ayah-actions{display:none}
+#s-quran.screen.active.chrome .qv-head,#s-quran.screen.active.chrome .qv-controls{display:flex;position:sticky;top:0;z-index:5;background:var(--bg);padding:12px}
+#s-quran.screen.active.chrome .q-bottom{display:flex;position:fixed;left:12px;right:12px;bottom:16px;z-index:6}
+#s-quran .qv-frame{border-radius:0;border:none;box-shadow:none;min-height:100vh;padding:24px 18px 40px}
+#s-quran .qv-frame::before{display:none}
+#s-quran .qv-banner span{font-size:15px}
+#s-quran .mushaf-text{font-size:calc(var(--qfs) * 1.05)}
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
 
@@ -759,6 +807,7 @@ body[data-theme="dark"] .qv-frame .ayah-mark,body[data-theme="layl"] .qv-frame .
 <div class="sub">
 <div class="phead"><button class="back" onclick="goBack()">➜</button><div style="flex:1;text-align:center"><h2 style="font-size:19px">التقويم</h2><p style="font-size:11px;color:var(--muted)">التقويم الهجري والميلادي</p></div></div>
 <div class="card">
+<div class="cal-mode"><button id="calModeH" onclick="setCalMode('hijri')">هجري</button><button id="calModeG" onclick="setCalMode('greg')">ميلادي</button></div>
 <div class="cal-head">
 <button onclick="calPrev()">‹</button>
 <div class="cal-titles"><h4 id="calTitleH">--</h4><span id="calTitleG">--</span></div>
@@ -808,8 +857,9 @@ body[data-theme="dark"] .qv-frame .ayah-mark,body[data-theme="layl"] .qv-frame .
 <h4 style="color:var(--primary);font-size:13.5px;margin-bottom:4px">صلة الرحم تزيد في العمر وتوسع الرزق</h4>
 <p style="font-size:11.5px;color:var(--muted);line-height:1.6">قال ﷺ: «من أحب أن يبسط له في رزقه وينسأ له في أثره فليصل رحمه»</p>
 </div>
+<div class="silah-stats" id="silahStats"></div>
 <button class="primary" onclick="addRelative()">+ إضافة قريب</button>
-<h4 style="font-size:13.5px;margin:14px 0 8px;color:var(--primary)">قائمة الأقارب</h4>
+<h4 style="font-size:13.5px;margin:14px 0 8px;color:var(--primary)">قائمة الأقارب (الأحوج للتواصل أولاً)</h4>
 <div id="relativesList"></div>
 <h4 style="font-size:13.5px;margin:14px 0 8px;color:var(--primary)">📤 شارك الأحاديث والفوائد</h4>
 <div id="silahShare"></div>
@@ -1208,7 +1258,7 @@ const PROPHETS=[
 {name:'محمد ﷺ',title:'خاتم الأنبياء',dur:'20 د',art:'☪️',bg:'linear-gradient(135deg,#1a4d3a,#0a2a1a)',story:'أرسله الله رحمة للعالمين وأنزل عليه القرآن وختم به النبوة، تحمل الأذى في مكة وهاجر للمدينة وفتح مكة وعفا عن أهلها.',verse:'{وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِّلْعَالَمِينَ}',lessons:['الرحمة','الصبر على الأذى','العفو','حسن الخلق'],sc:[['🕋','#3a2a1a','#1a0f05','في مكة يدعو للتوحيد'],['🕌','#1a4d3a','#0a2a1a','هاجر للمدينة'],['☪️','#4a3a1a','#2a1a0a','خاتم الأنبياء']]}
 ];
 
-const ASMAA=[['الرَّحْمَٰن','الرحيم بجميع خلقه'],['الرَّحِيم','الرحيم بالمؤمنين'],['الْمَلِك','مالك الملك'],['الْقُدُّوس','المنزه عن النقائص'],['السَّلَام','السلام من كل عيب'],['الْمُؤْمِن','المصدق لرسله'],['الْمُهَيْمِن','الرقيب على خلقه'],['الْعَزِيز','الغالب الذي لا يُغلب'],['الْجَبَّار','القاهر فوق عباده'],['الْمُتَكَبِّر','الكبير المتعالي'],['الْخَالِق','المبدع للخلق'],['الْبَارِئ','المنشئ للخلق'],['الْمُصَوِّر','المصور للصور'],['الْغَفَّار','كثير المغفرة'],['الْقَهَّار','القاهر للجميع'],['الْوَهَّاب','كثير العطاء'],['الرَّزَّاق','الرازق لخلقه'],['الْفَتَّاح','الفاتح للخير'],['الْعَلِيم','العالم بكل شيء'],['الْقَابِض','القابض للرزق'],['الْبَاسِط','الباسط للرزق'],['الْخَافِض','الخافض للمتكبرين'],['الرَّافِع','الرافع للمؤمنين'],['الْمُعِزّ','المعز لأوليائه'],['الْمُذِلّ','المذل لأعدائه'],['السَّمِيع','السميع لكل شيء'],['الْبَصِير','البصير بكل شيء'],['الْحَكَم','الحكم العدل'],['الْعَدْل','العدل في حكمه'],['اللَّطِيف','اللطيف بعباده'],['الْخَبِير','الخبير بكل شيء'],['الْحَلِيم','الحليم عن عباده'],['الْعَظِيم','العظيم في ذاته'],['الْغَفُور','الغفور للذنوب'],['الشَّكُور','الشكور للقليل'],['الْعَلِيّ','العلي في ذاته'],['الْكَبِير','الكبير في صفاته'],['الْحَفِيظ','الحافظ لخلقه'],['الْمُقِيت','المقيت لكل شيء'],['الْحَسِيب','الحسيب لعباده'],['الْجَلِيل','الجليل في صفاته'],['الْكَرِيم','الكريم في عطائه'],['الرَّقِيب','الرقيب على خلقه'],['الْمُجِيب','المجيب للداعين'],['الْوَاسِع','الواسع في رحمته'],['الْحَكِيم','الحكيم في أفعاله'],['الْوَدُود','الودود لأوليائه'],['الْمَجِيد','المجيد في صفاته'],['الْبَاعِث','الباعث للخلق'],['الشَّهِيد','الشهيد على خلقه'],['الْحَقّ','الحق في ذاته'],['الْوَكِيل','الوكيل لعباده'],['الْقَوِيّ','القوي في بطشه'],['الْمَتِين','المتين في قوته'],['الْوَلِيّ','الولي لأوليائه'],['الْحَمِيد','الحميد في صفاته'],['الْمُحْصِي','المحصي لكل شيء'],['الْمُبْدِئ','المبدئ للخلق'],['الْمُعِيد','المعيد للخلق'],['الْمُحْيِي','المحيي للخلق'],['الْمُمِيت','المميت للخلق'],['الْحَيّ','الحي الذي لا يموت'],['الْقَيُّوم','القيوم الذي يقوم بنفسه'],['الْوَاجِد','الواجد لكل شيء'],['الْمَاجِد','الماجد في صفاته'],['الْوَاحِد','الواحد في ذاته'],['الصَّمَد','الصمد الذي تقصده الخلائق'],['الْقَادِر','القادر على كل شيء'],['الْمُقْتَدِر','المقتدر في سلطانه'],['الْمُقَدِّم','المقدم لأوليائه'],['الْمُؤَخِّر','المؤخر لأعدائه'],['الأَوَّل','الأول الذي ليس قبله شيء'],['الآخِر','الآخر الذي ليس بعده شيء'],['الظَّاهِر','الظاهر في أدلته'],['الْبَاطِن','الباطن في ذاته'],['الْوَالِي','الوالي لخلقه'],['الْمُتَعَالِي','المتعالي عن صفاته'],['الْبَرّ','البر بخلقه'],['التَّوَّاب','التواب لقبول التوبة'],['الْمُنْتَقِم','المنتقم من المجرمين'],['الْعَفُوّ','العفو عن عباده'],['الرَّؤُوف','الرؤوف بخلقه'],['مَالِكُ الْمُلْك','مالك الملك'],['ذُو الْجَلَالِ وَالإِكْرَام','صاحب الجلال والإكرام'],['الْمُقْسِط','المقسط العادل'],['الْجَامِع','الجامع للخلائق'],['الْغَنِيّ','الغني عن خلقه'],['الْمُغْنِي','المغني لعباده'],['الْمَانِع','المانع لما يشاء'],['الضَّارّ','الضار لمن يشاء'],['النَّافِع','النافع لمن يشاء'],['النُّور','النور في ذاته'],['الْهَادِي','الهادي لعباده'],['الْبَدِيع','البديع في خلقه'],['الْبَاقِي','الباقي بعد خلقه'],['الْوَارِث','الوارث لكل شيء'],['الرَّشِيد','الرشيد في أفعاله'],['الصَّبُور','الصبور عن عباده']];
+const ASMAA=[['الْأَحَد','المنفرد بذاته وصفاته'],['الرَّحْمَٰن','الرحيم بجميع خلقه'],['الرَّحِيم','الرحيم بالمؤمنين'],['الْمَلِك','مالك الملك'],['الْقُدُّوس','المنزه عن النقائص'],['السَّلَام','السلام من كل عيب'],['الْمُؤْمِن','المصدق لرسله'],['الْمُهَيْمِن','الرقيب على خلقه'],['الْعَزِيز','الغالب الذي لا يُغلب'],['الْجَبَّار','القاهر فوق عباده'],['الْمُتَكَبِّر','الكبير المتعالي'],['الْخَالِق','المبدع للخلق'],['الْبَارِئ','المنشئ للخلق'],['الْمُصَوِّر','المصور للصور'],['الْغَفَّار','كثير المغفرة'],['الْقَهَّار','القاهر للجميع'],['الْوَهَّاب','كثير العطاء'],['الرَّزَّاق','الرازق لخلقه'],['الْفَتَّاح','الفاتح للخير'],['الْعَلِيم','العالم بكل شيء'],['الْقَابِض','القابض للرزق'],['الْبَاسِط','الباسط للرزق'],['الْخَافِض','الخافض للمتكبرين'],['الرَّافِع','الرافع للمؤمنين'],['الْمُعِزّ','المعز لأوليائه'],['الْمُذِلّ','المذل لأعدائه'],['السَّمِيع','السميع لكل شيء'],['الْبَصِير','البصير بكل شيء'],['الْحَكَم','الحكم العدل'],['الْعَدْل','العدل في حكمه'],['اللَّطِيف','اللطيف بعباده'],['الْخَبِير','الخبير بكل شيء'],['الْحَلِيم','الحليم عن عباده'],['الْعَظِيم','العظيم في ذاته'],['الْغَفُور','الغفور للذنوب'],['الشَّكُور','الشكور للقليل'],['الْعَلِيّ','العلي في ذاته'],['الْكَبِير','الكبير في صفاته'],['الْحَفِيظ','الحافظ لخلقه'],['الْمُقِيت','المقيت لكل شيء'],['الْحَسِيب','الحسيب لعباده'],['الْجَلِيل','الجليل في صفاته'],['الْكَرِيم','الكريم في عطائه'],['الرَّقِيب','الرقيب على خلقه'],['الْمُجِيب','المجيب للداعين'],['الْوَاسِع','الواسع في رحمته'],['الْحَكِيم','الحكيم في أفعاله'],['الْوَدُود','الودود لأوليائه'],['الْمَجِيد','المجيد في صفاته'],['الْبَاعِث','الباعث للخلق'],['الشَّهِيد','الشهيد على خلقه'],['الْحَقّ','الحق في ذاته'],['الْوَكِيل','الوكيل لعباده'],['الْقَوِيّ','القوي في بطشه'],['الْمَتِين','المتين في قوته'],['الْوَلِيّ','الولي لأوليائه'],['الْحَمِيد','الحميد في صفاته'],['الْمُحْصِي','المحصي لكل شيء'],['الْمُبْدِئ','المبدئ للخلق'],['الْمُعِيد','المعيد للخلق'],['الْمُحْيِي','المحيي للخلق'],['الْمُمِيت','المميت للخلق'],['الْحَيّ','الحي الذي لا يموت'],['الْقَيُّوم','القيوم الذي يقوم بنفسه'],['الْوَاجِد','الواجد لكل شيء'],['الْمَاجِد','الماجد في صفاته'],['الْوَاحِد','الواحد في ذاته'],['الصَّمَد','الصمد الذي تقصده الخلائق'],['الْقَادِر','القادر على كل شيء'],['الْمُقْتَدِر','المقتدر في سلطانه'],['الْمُقَدِّم','المقدم لأوليائه'],['الْمُؤَخِّر','المؤخر لأعدائه'],['الأَوَّل','الأول الذي ليس قبله شيء'],['الآخِر','الآخر الذي ليس بعده شيء'],['الظَّاهِر','الظاهر في أدلته'],['الْبَاطِن','الباطن في ذاته'],['الْوَالِي','الوالي لخلقه'],['الْمُتَعَالِي','المتعالي عن صفاته'],['الْبَرّ','البر بخلقه'],['التَّوَّاب','التواب لقبول التوبة'],['الْمُنْتَقِم','المنتقم من المجرمين'],['الْعَفُوّ','العفو عن عباده'],['الرَّؤُوف','الرؤوف بخلقه'],['مَالِكُ الْمُلْك','مالك الملك'],['ذُو الْجَلَالِ وَالإِكْرَام','صاحب الجلال والإكرام'],['الْمُقْسِط','المقسط العادل'],['الْجَامِع','الجامع للخلائق'],['الْغَنِيّ','الغني عن خلقه'],['الْمُغْنِي','المغني لعباده'],['الْمَانِع','المانع لما يشاء'],['الضَّارّ','الضار لمن يشاء'],['النَّافِع','النافع لمن يشاء'],['النُّور','النور في ذاته'],['الْهَادِي','الهادي لعباده'],['الْبَدِيع','البديع في خلقه'],['الْبَاقِي','الباقي بعد خلقه'],['الْوَارِث','الوارث لكل شيء'],['الرَّشِيد','الرشيد في أفعاله'],['الصَّبُور','الصبور عن عباده']];
 
 const CITIES=[
 {co:'السعودية',ci:'المدينة المنورة',la:24.4686,ln:39.6142},{co:'السعودية',ci:'مكة المكرمة',la:21.4225,ln:39.8262},
@@ -1320,7 +1370,7 @@ function saveTaati(){LS.set('sakina_taati',JSON.stringify(taati))}
 /* ============ Navigation ============ */
 let navStack=[], currentScreen='home';
 const BOTTOM=['home','athkar','quran','community','more'];
-function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));const el=$('s-'+id);if(el)el.classList.add('active');updateNav()}
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active','chrome'));const el=$('s-'+id);if(el)el.classList.add('active');updateNav()}
 function updateNav(){const n=document.querySelector('.nav');if(!n)return;const show=!navStack.length&&BOTTOM.includes(currentScreen);n.style.display=show?'flex':'none'}
 function setBottomActive(id){document.querySelectorAll('.navitem').forEach(n=>n.classList.toggle('active',n.dataset.tab===id))}
 function switchBottomTab(id){navStack=[];currentScreen=id;showScreen(id);setBottomActive(id);$('scroll').scrollTop=0;initScreen(id)}
@@ -1406,7 +1456,7 @@ function calcTimes(){
  const iMin=ishaA?(iH!==null?dhuhr+iH*4:null):(mMin!==null?mMin+90:null);
  const adj=JSON.parse(LS.get('sakina_adj')||'{}');
  const adjMin=(min,k)=>min===null?null:min+(adj[k]||0);
- const fmt=min=>{if(min===null||isNaN(min))return '--:--';const h=Math.floor(min/60)%24,mm=Math.round(min%60);return String(h).padStart(2,'0')+':'+String(mm).padStart(2,'0')};
+ const fmt=min=>{if(min===null||isNaN(min))return '--:--';const h=Math.floor(min/60)%24,mm=Math.round(min%60);if(H12){return (h%12||12)+':'+String(mm).padStart(2,'0')+(h<12?' ص':' م')}return String(h).padStart(2,'0')+':'+String(mm).padStart(2,'0')};
  const ts=min=>{if(min===null)return null;return Date.UTC(y,m-1,d,0,0,0)+min*60000-tzOffset*3600000};
  prayerTimes={
   fajrTs:ts(adjMin(fMin,'fajr')),sunriseTs:ts(adjMin(sMin,'sunrise')),dhuhrTs:ts(adjMin(dhuhr,'dhuhr')),
@@ -1481,7 +1531,7 @@ function updatePrayerArc(now){
  if(ni===-1){next=[arr[0][0],arr[0][1]+86400000];prev=arr[arr.length-1]}else{next=arr[ni];prev=ni>0?arr[ni-1]:[arr[arr.length-1][0],arr[arr.length-1][1]-86400000]}
  const total=next[1]-prev[1],done=Math.max(0,Math.min(total,now-prev[1]));const pct=done/total;
  const C=753.98;const arc=$('prayerArc');if(arc)arc.setAttribute('stroke-dashoffset',String(C*(1-pct)));
- const fmtTime=ts=>new Date(ts).toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit',hour12:false});
+ const fmtTime=ts=>new Date(ts).toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit',hour12:H12});
  const as=$('arcStart'),ae=$('arcEnd');if(as)as.textContent=fmtTime(prev[1]);if(ae)ae.textContent=fmtTime(next[1]);
  const diff=next[1]-now;const hh=String(Math.floor(diff/3600000)).padStart(2,'0'),mm=String(Math.floor(diff%3600000/60000)).padStart(2,'0'),ss=String(Math.floor(diff%60000/1000)).padStart(2,'0');
  const pc=$('pCountdown');if(pc)pc.textContent=`الوقت المتبقي لصلاة ${next[0]}: ${hh}:${mm}:${ss}`;
@@ -1599,12 +1649,20 @@ function hijriParts(d){try{const parts=new Intl.DateTimeFormat('ar-SA-u-ca-islam
 function renderCalendar(){
  const first=new Date(calYear,calMonth,1),days=new Date(calYear,calMonth+1,0).getDate(),offset=(first.getDay()+1)%7;
  const mid=new Date(calYear,calMonth,15);const h=hijriParts(mid);
- $('calTitleH').textContent=`${h.m} ${h.y} هـ`;
- $('calTitleG').textContent=mid.toLocaleDateString('ar-SA',{month:'long',year:'numeric'});
+ const gMonth=mid.toLocaleDateString('ar-SA',{month:'long',year:'numeric'});
+ const hMonth=`${h.m} ${h.y} هـ`;
+ const isH=calMode==='hijri';
+ $('calTitleH').textContent=isH?hMonth:gMonth;
+ $('calTitleG').textContent=isH?gMonth:hMonth;
+ $('calModeH').classList.toggle('on',isH);$('calModeG').classList.toggle('on',!isH);
  let html='';for(let i=0;i<offset;i++)html+='<div class="cal-cell empty"></div>';
  const today=new Date();
- let nextWhite=null;
- for(let d=1;d<=days;d++){const date=new Date(calYear,calMonth,d);const hp=hijriParts(date);const isToday=date.toDateString()===today.toDateString();const isFri=date.getDay()===5;const isWhite=[13,14,15].includes(hp.d);if(!nextWhite&&date>=new Date(today.getFullYear(),today.getMonth(),today.getDate())&&hp.d===13)nextWhite=date;html+=`<div class="cal-cell ${isToday?'today':''} ${isFri?'friday':''} ${isWhite?'white':''}"><div class="hd">${hp.d}</div><div class="gd">${d}</div></div>`}
+ for(let d=1;d<=days;d++){
+  const date=new Date(calYear,calMonth,d);const hp=hijriParts(date);
+  const isToday=date.toDateString()===today.toDateString();const isFri=date.getDay()===5;const isWhite=[13,14,15].includes(hp.d);
+  const big=isH?hp.d:d, small=isH?d:hp.d;
+  html+=`<div class="cal-cell ${isToday?'today':''} ${isFri?'friday':''} ${isWhite?'white':''}"><div class="hd">${big}</div><div class="gd">${small}</div></div>`;
+ }
  $('calGrid').innerHTML=html;
  updateUpcomingWhite();
  $('calEmsak').textContent=`الإمساك ${prayerTimes?.fajrStr||'--:--'} • الإفطار ${prayerTimes?.maghribStr||'--:--'}`;
@@ -1614,48 +1672,154 @@ function calNext(){calMonth++;if(calMonth>11){calMonth=0;calYear++}renderCalenda
 
 /* ============ Names ============ */
 function renderNames(){const b=$('namesGrid');if(!b)return;b.innerHTML=ASMAA.map((n,i)=>`<div class="name-card ${i===selectedName?'active':''}" onclick="selectName(${i})"><h5>${n[0]}</h5><p>${n[1]}</p></div>`).join('');renderNameDetail()}
-function renderNameDetail(){const n=ASMAA[selectedName];$('nameDetail').innerHTML=`<div class="nd-badge">🔊 استمع الآن</div><h3>${n[0]}</h3><div class="nd-mean">${n[1]}</div><div class="name-player"><button class="np-play" onclick="playName()">▶</button><div class="np-bar"><div id="nameBar"></div></div><span style="font-size:11px;color:var(--muted);direction:ltr">${selectedName+1} / 99</span></div><p style="font-size:12px;color:var(--muted);line-height:1.8;margin-top:12px;text-align:right">تأمل في معنى الاسم وادعُ الله به: «ولله الأسماء الحسنى فادعوه بها».</p>`}
+function renderNameDetail(){const n=ASMAA[selectedName];$('nameDetail').innerHTML=`<h3>${n[0]}</h3><div class="nd-mean">${n[1]}</div><div class="nd-explain">${ASMAA_EXP[n[0]]||''}</div><p style="font-size:12px;color:var(--muted);line-height:1.8;margin-top:12px;text-align:right">تأمّل في معنى الاسم وادعُ الله به: «ولله الأسماء الحسنى فادعوه بها».</p>`}
 function selectName(i){selectedName=i;renderNames()}
 function playName(){const n=ASMAA[selectedName];const bar=$('nameBar');let pct=0;if(bar)bar.style.width='0%';const t=setInterval(()=>{pct+=10;if(bar)bar.style.width=pct+'%';if(pct>=100)clearInterval(t)},150);speak(n[0]+'... '+n[1])}
 
 /* ============ Mosques ============ */
+const OVERPASS=['https://overpass.kumi.systems/api/interpreter','https://overpass-api.de/api/interpreter'];
+let _map=null,_mLayer=null,_mMarkers={};
 function haversine(a,b,c,d){const R=6371,dLa=(c-a)*Math.PI/180,dLo=(d-b)*Math.PI/180,x=Math.sin(dLa/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(dLo/2)**2;return R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))}
+function fmtDist(m){return m<1000?Math.round(m)+' م':(m/1000).toFixed(1)+' كم'}
+function isDarkUI(){const c=(getComputedStyle(document.body).backgroundColor.match(/\d+/g)||[0,0,0]).map(Number);return (c[0]+c[1]+c[2])/3<128}
+function ensureMap(){
+ if(!window.L||!$('mapBox'))return false;
+ if(_map)return true;
+ _map=L.map('mapBox',{zoomControl:false,attributionControl:true}).setView([coords.lat,coords.lng],14);
+ L.control.zoom({position:'bottomleft'}).addTo(_map);
+ L.tileLayer(isDarkUI()?'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png':'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',attribution:'&copy; OpenStreetMap &copy; CARTO'}).addTo(_map);
+ _mLayer=L.layerGroup().addTo(_map);
+ return true;
+}
+async function fetchMosques(){
+ const R=5000;
+ const q=`[out:json][timeout:25];(node["amenity"="place_of_worship"]["religion"="muslim"](around:${R},${coords.lat},${coords.lng});way["amenity"="place_of_worship"]["religion"="muslim"](around:${R},${coords.lat},${coords.lng}););out center 80;`;
+ let lastErr=null;
+ for(const u of OVERPASS){
+  try{const r=await fetch(u+'?data='+encodeURIComponent(q));if(!r.ok)throw new Error('http '+r.status);const d=await r.json();return d.elements||[]}
+  catch(e){lastErr=e}
+ }
+ throw lastErr||new Error('overpass');
+}
 async function loadMosques(){
  const list=$('mosqueList'),off=$('mosquesOffline');
+ if(!getSavedLoc()&&!LS.get('sakina_city')){list.innerHTML='<div class="loading">حدّد موقعك أولاً عشان نعرض المساجد القريبة<br><button class="primary" style="margin-top:10px" onclick="autoLocate(false)">📍 حدّد موقعي</button></div>';return}
  if(!navigator.onLine){off.style.display='block';list.innerHTML='<div class="loading">⚠️ تحتاج إنترنت</div>';return}
- off.style.display='none';list.innerHTML='<div class="loading">جاري البحث عن المساجد القريبة...</div>';
+ off.style.display='none';
+ list.innerHTML='<div class="loading">جاري البحث عن المساجد القريبة...</div>';
  try{
-  const q=`[out:json];node["amenity"="place_of_worship"]["religion"="muslim"](around:4000,${coords.lat},${coords.lng});out;`;
-  const r=await fetch(`https://overpass-api.de/api/interpreter?data=${encodeURIComponent(q)}`);
-  if(!r.ok)throw 0;const d=await r.json();const els=(d.elements||[]).slice(0,15);
-  if(!els.length)throw 0;
-  mosques=els.map(m=>({name:m.tags?.name||'مسجد',lat:m.lat,lng:m.lon,dist:Math.round(haversine(coords.lat,coords.lng,m.lat,m.lon)*1000)}));
-  mosques.sort((a,b)=>a.dist-b.dist);
+  const els=await fetchMosques();
+  mosques=els.map(m=>{
+   const la=m.lat??m.center?.lat, ln=m.lon??m.center?.lon, t=m.tags||{};
+   return{name:t['name:ar']||t.name||'مسجد (بدون اسم)',addr:[t['addr:street'],t['addr:suburb']||t['addr:neighbourhood'],t['addr:city']].filter(Boolean).join('، '),lat:la,lng:ln};
+  }).filter(m=>typeof m.lat==='number'&&typeof m.lng==='number');
+  LS.set('sakina_mosques',JSON.stringify({at:Date.now(),list:mosques}));
+  if(!mosques.length){list.innerHTML='<div class="loading">ما لقينا مساجد مسجلة في نطاق 5 كم حولك.<br>جرّب تحديث الموقع من الرئيسية.</div>';clearMapPins();return}
  }catch(e){
-  const cached=JSON.parse(LS.get('sakina_mosques')||'null');
-  if(cached&&cached.list&&cached.list.length)mosques=cached.list;
-  else mosques=[{name:'جامع الراجحي',lat:coords.lat+.002,lng:coords.lng+.002,dist:250},{name:'مسجد التقوى',lat:coords.lat-.0015,lng:coords.lng+.001,dist:380},{name:'جامع الفرقان',lat:coords.lat+.001,lng:coords.lng-.002,dist:520}];
+  const c=JSON.parse(LS.get('sakina_mosques')||'null');
+  if(c&&c.list&&c.list.length){mosques=c.list;showToast('تعذّر التحديث، نعرض آخر نتائج محفوظة')}
+  else{list.innerHTML='<div class="loading">تعذّر جلب المساجد الآن<br><button class="refresh-btn" style="margin-top:10px" onclick="loadMosques()">↻ حاول مرة ثانية</button></div>';clearMapPins();return}
  }
  renderMosques();
 }
-function renderMosques(){const box=$('mapBox');if(!box)return;const usr={lat:coords.lat,lng:coords.lng};const all=[...mosques,usr];const lats=all.map(x=>x.lat),lngs=all.map(x=>x.lng);const minLa=Math.min(...lats),maxLa=Math.max(...lats),minLo=Math.min(...lngs),maxLo=Math.max(...lngs);const spanLa=(maxLa-minLa)||0.01,spanLo=(maxLo-minLo)||0.01;
- let pins=`<div class="map-pin user" style="left:${(usr.lng-minLo)/spanLo*80+10}%;top:${100-((usr.lat-minLa)/spanLa*80+10)}%">📍</div>`;
- mosques.forEach((m,i)=>{pins+=`<div class="map-pin" onclick="scrollToMosque(${i})" style="left:${(m.lng-minLo)/spanLo*80+10}%;top:${100-((m.lat-minLa)/spanLa*80+10)}%">🕌</div>`});
- box.innerHTML=pins;renderMosqueList()}
-function renderMosqueList(){const q=($('mosqueSearch').value||'').trim();const list=$('mosqueList');const arr=mosques.filter(m=>!q||m.name.includes(q));if(!arr.length){list.innerHTML='<div class="loading">لا نتائج</div>';return}list.innerHTML=arr.map(m=>`<div class="mosque-row" id="mq_${mosques.indexOf(m)}"><div class="mr-info"><h4>🕌 ${m.name}</h4><p>على بعد ${m.dist} م</p><div class="mosque-tags"><span class="mosque-tag">مسجد</span><span class="mosque-tag">مواقيت</span><span class="mosque-tag">مآذن</span></div></div><button class="badge-pill" onclick="window.open('https://www.google.com/maps/search/?api=1&query=${m.lat},${m.lng}','_blank')">📍</button></div>`).join('')}
+function renderMosques(){
+ mosques.forEach(m=>m.dist=haversine(coords.lat,coords.lng,m.lat,m.lng)*1000);
+ mosques.sort((a,b)=>a.dist-b.dist);
+ renderMosqueList();renderMosqueMap();
+}
+function userPinIcon(){return L.divIcon({className:'',html:'<div class="mp-user"></div>',iconSize:[24,24],iconAnchor:[12,12]})}
+function mosquePinIcon(){return L.divIcon({className:'',html:'<div class="mp-pin"></div>',iconSize:[36,36],iconAnchor:[18,36],popupAnchor:[0,-34]})}
+function renderMosqueMap(){
+ if(!ensureMap())return;
+ _mLayer.clearLayers();_mMarkers={};
+ L.marker([coords.lat,coords.lng],{icon:userPinIcon(),interactive:false}).addTo(_mLayer);
+ const pts=[[coords.lat,coords.lng]];
+ mosques.forEach((m,i)=>{
+  const mk=L.marker([m.lat,m.lng],{icon:mosquePinIcon()}).addTo(_mLayer);
+  mk.bindPopup(`<b>${m.name}</b><br>${fmtDist(m.dist)}`);
+  mk.on('click',()=>highlightMosque(i,true));
+  _mMarkers[i]=mk;pts.push([m.lat,m.lng]);
+ });
+ _map.invalidateSize();
+ if(pts.length>1)_map.fitBounds(pts,{padding:[34,34],maxZoom:16});else _map.setView([coords.lat,coords.lng],15);
+}
+function renderMosqueList(){
+ const q=($('mosqueSearch')?.value||'').trim();const list=$('mosqueList');
+ const arr=mosques.map((m,i)=>({m,i})).filter(x=>!q||x.m.name.includes(q));
+ const head=`<div class="mq-head"><span>${mosques.length} مسجد حولك</span><span>مرتبة من الأقرب</span></div>`;
+ if(!arr.length){list.innerHTML=head+'<div class="loading">لا نتائج</div>';return}
+ list.innerHTML=head+arr.map(({m,i})=>`<div class="mq-row" id="mq_${i}" onclick="highlightMosque(${i},false)"><div class="mq-rank">${i+1}</div><div class="mq-info"><h4>🕌 ${m.name}</h4><p>${m.addr||'انقر لعرضه على الخريطة'}</p><span class="mq-dist">📍 ${fmtDist(m.dist)}</span></div><a class="mq-go" href="https://www.google.com/maps/dir/?api=1&destination=${m.lat},${m.lng}" target="_blank" rel="noopener" onclick="event.stopPropagation()">🧭</a></div>`).join('');
+}
+function highlightMosque(i,fromMap){
+ const m=mosques[i];if(!m||!_map)return;
+ document.querySelectorAll('.mq-row').forEach(r=>r.classList.remove('on'));
+ const row=$('mq_'+i);
+ if(row){row.classList.add('on');if(!fromMap)row.scrollIntoView({behavior:'smooth',block:'nearest'})}
+ _map.flyTo([m.lat,m.lng],16,{duration:.6});
+ if(_mMarkers[i])setTimeout(()=>_mMarkers[i].openPopup(),650);
+}
+function clearMapPins(){if(_mLayer)_mLayer.clearLayers()}
 function filterMosques(){renderMosqueList()}
-function scrollToMosque(i){const el=$('mq_'+i);if(el)el.scrollIntoView({behavior:'smooth',block:'center'})}
+function scrollToMosque(i){highlightMosque(i,false)}
 
-/* ============ Silah ============ */
+function daysSince(iso){if(!iso)return null;const t=Date.parse(iso);if(isNaN(t))return null;return Math.floor((Date.now()-t)/86400000)}
+function relStatus(r){
+ const d=daysSince(r.last),every=r.every||30;
+ if(d===null)return{cls:'st-bad',txt:'لم يُسجَّل تواصل'};
+ if(d>every)return{cls:'st-bad',txt:'متأخر منذ '+d+' يوم'};
+ if(d>every*0.7)return{cls:'st-warn',txt:'قريب موعد التواصل'};
+ return{cls:'st-good',txt:'تواصل '+(d===0?'اليوم':'قبل '+d+' يوم')};
+}
+function saveRel(){LS.set('sakina_relatives',JSON.stringify(relatives))}
 function renderSilah(){
- const b=$('relativesList');if(!b)return;
- if(!relatives.length){b.innerHTML='<div class="loading">لم تضف أقارب بعد — اضغط + إضافة قريب</div>'}
- else{b.innerHTML=relatives.map((r,i)=>`<div class="alarm"><div><h4 style="font-size:13.5px">${r.name}</h4><p style="font-size:11px;color:var(--muted)">${r.rel} • ${r.last?('آخر تواصل: '+r.last):'لم يتم التواصل'}</p></div><button class="badge-pill" onclick="contactRelative(${i})">📞 تواصل</button></div>`).join('')}
+ const b=$('relativesList'),st=$('silahStats');if(!b)return;
+ const items=relatives.map((r,i)=>({r,i,s:relStatus(r),d:daysSince(r.last)}));
+ const late=items.filter(x=>x.s.cls==='st-bad').length;
+ if(st)st.innerHTML=`<div class="ss-box"><b>${relatives.length}</b><span>قريب</span></div><div class="ss-box"><b>${late}</b><span>يحتاج تواصل</span></div><div class="ss-box"><b>${relatives.filter(x=>x.phone).length}</b><span>برقم جوال</span></div>`;
+ if(!relatives.length){b.innerHTML='<div class="loading">لم تضف أقارب بعد، اضغط + إضافة قريب</div>';renderSilahShare();return}
+ const rank=c=>c==='st-bad'?0:c==='st-warn'?1:2;
+ items.sort((x,y)=>rank(x.s.cls)-rank(y.s.cls)||((y.d??9999)-(x.d??9999)));
+ b.innerHTML=items.map(({r,i,s})=>{
+  const ph=(r.phone||'').replace(/[^\d+]/g,'');
+  return `<div class="rel-card">
+<div class="rel-top"><div class="rel-av">${(r.name||'?').trim().charAt(0)}</div>
+<div class="rel-meta"><h4>${r.name}</h4><p>${r.rel||'قريب'}${r.every?' • كل '+r.every+' يوم':''}</p><span class="rel-status ${s.cls}">${s.txt}</span></div></div>
+${r.note?`<p style="font-size:12px;color:var(--muted);margin-top:8px">📝 ${r.note}</p>`:''}
+<div class="rel-actions">${ph?`<button onclick="window.location.href='tel:${ph}'">📞 اتصال</button><button onclick="window.open('https://wa.me/${ph.replace('+','')}','_blank')">💬 واتساب</button>`:''}<button class="ok" onclick="markContact(${i})">✅ تواصلت</button><button onclick="editRelative(${i})">✏️</button><button onclick="deleteRelative(${i})">🗑</button></div>
+</div>`;}).join('');
+ renderSilahShare();
+}
+function renderSilahShare(){
  const sh=[['فضل صلة الرحم','الرَّحِمُ مُعَلَّقَةٌ بالعَرْشِ تقول: مَن وصَلَني وصَلَه الله، ومَن قطَعَني قطَعَه الله'],['بر الوالدين','رَضِيَ اللهُ في رِضا الوالِدِ، وسَخَطُ اللهِ في سَخَطِ الوالِدِ'],['الكلمة الطيبة','الكلمة الطيبة صدقة']];
  const sb=$('silahShare');if(sb)sb.innerHTML=sh.map(x=>`<div class="card"><h4 style="font-size:13px;color:var(--primary);margin-bottom:6px">${x[0]}</h4><p style="font-size:12px;line-height:1.7;font-family:var(--af);margin-bottom:8px">${x[1]}</p><button class="outline" style="width:100%" onclick="shareHadith('${x[1]}')">📤 مشاركة</button></div>`).join('');
 }
-async function addRelative(){const n=await askInput('اسم القريب (مثل: أبي، أمي، أخي):');if(!n||!n.trim())return;const r=(await askInput('صلة القرابة (أب، أم، أخ، عم، خال...):'))||'قريب';relatives.push({name:n,rel:r,last:''});LS.set('sakina_relatives',JSON.stringify(relatives));renderSilah()}
-function contactRelative(i){relatives[i].last=new Date().toLocaleDateString('ar-SA');LS.set('sakina_relatives',JSON.stringify(relatives));renderSilah();showToast('سُجّل تواصل مع '+relatives[i].name)}
+async function addRelative(){
+ const n=await askInput('اسم القريب (مثل: أبي، أمي، أخي):');if(!n||!n.trim())return;
+ const r=(await askInput('صلة القرابة (أب، أم، أخ، عم، خال...):'))||'قريب';
+ const ph=(await askInput('رقم الجوال (اختياري، مثل 0501234567):'))||'';
+ const ev=parseInt(await askInput('كل كم يوم تبي تتواصل معه؟ (الافتراضي 30):'))||30;
+ relatives.push({name:n.trim(),rel:r.trim(),phone:ph.trim(),every:Math.max(1,ev),last:'',note:''});
+ saveRel();renderSilah();showToast('تمت إضافة '+n.trim());
+}
+function markContact(i){relatives[i].last=new Date().toISOString();saveRel();renderSilah();showToast('سُجّل تواصلك مع '+relatives[i].name)}
+async function editRelative(i){
+ const r=relatives[i];
+ const ph=await askInput('رقم جوال '+r.name+' (الحالي: '+(r.phone||'لا يوجد')+')');if(ph===null)return;
+ const note=await askInput('ملاحظة (اختياري):');
+ r.phone=ph.trim();if(note!==null&&note.trim())r.note=note.trim();
+ saveRel();renderSilah();
+}
+async function deleteRelative(i){
+ if(!(await askConfirm('حذف '+relatives[i].name+' من القائمة؟')))return;
+ relatives.splice(i,1);saveRel();renderSilah();
+}
+function remindRelatives(){
+ if(!('Notification' in window)||Notification.permission!=='granted')return;
+ const k='rel_remind_'+todayKey();if(LS.get(k))return;
+ if(new Date().getHours()<10)return;
+ const late=relatives.filter(r=>{const d=daysSince(r.last);return d===null||d>(r.every||30)}).length;
+ if(late>0){LS.set(k,'1');try{new Notification('سكينة',{body:'عندك '+late+' من الأقارب يحتاجون تواصل اليوم 🤝'})}catch(e){}}
+}
 function shareHadith(t){if(navigator.share)navigator.share({title:'من تطبيق سكينة',text:t}).catch(()=>{});else{navigator.clipboard.writeText(t);showToast('تم النسخ')}}
 
 /* ============ Kanz ============ */
@@ -1972,7 +2136,7 @@ function toggleNotifs(el){
 }
 function initNotifSwitch(){const el=$('notifSwitch');if(el)el.classList.toggle('on',LS.get('sakina_notif')!=='0'&&'Notification' in window&&Notification.permission==='granted')}
 const PRAYER_AR={fajr:'الفجر',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء'};
-function checkAdhan(now){
+function checkAdhan(now){remindRelatives();
  if(!prayerTimes||LS.get('sakina_notif')==='0')return;
  if(!('Notification' in window)||Notification.permission!=='granted')return;
  window._adhanSent=window._adhanSent||{};
@@ -1985,6 +2149,17 @@ function checkAdhan(now){
   }
  });
 }
+/* ============ Quran reader chrome toggle ============ */
+document.getElementById('s-quran').addEventListener('click',e=>{
+ if(e.target.closest('button,select,a,.ayah,.ayah-actions,.qv-controls,.qv-head,.q-bottom'))return;
+ document.getElementById('s-quran').classList.toggle('chrome');
+});
+const ASMAA_EXP={"الْأَحَد":"المنفرد الذي لا شريك له ولا نظير، ليس كمثله شيء.","الرَّحْمَٰن":"ذو الرحمة الواسعة التي وسعت كل شيء في الدنيا، ورحمته للمؤمنين في الآخرة خاصة.","الرَّحِيم":"كثير الرحمة بعباده المؤمنين، ورحمته دائمة لا تنقطع.","الْمَلِك":"المالك لكل شيء، المتصرف في خلقه بما يشاء، لا يعجزه شيء.","الْقُدُّوس":"المنزَّه عن كل نقص وعيب، الطاهر في ذاته وصفاته وأفعاله.","السَّلَام":"السالم من كل نقص وعيب، ومنه السلام والأمان لعباده.","الْمُؤْمِن":"الذي أمّن خلقه من الظلم، وصدّق رسله وعباده المؤمنين.","الْمُهَيْمِن":"الرقيب الشاهد على خلقه، الحافظ لكل شيء، المطّلع على ما كسبت النفوس.","الْعَزِيز":"القوي الغالب الذي لا يُغلب، صاحب العزة التامة.","الْجَبَّار":"الذي يجبر الكسير، ويقهر خلقه بعظمته وقدرته.","الْمُتَكَبِّر":"ذو الكبرياء والعظمة، الذي لا ينبغي التكبر إلا له.","الْخَالِق":"الذي أوجد الأشياء من العدم على تقدير وحكمة.","الْبَارِئ":"الذي برأ الخلق، أي أوجدهم وفصلهم بلا تفاوت ولا خلل.","الْمُصَوِّر":"الذي صوّر خلقه وأعطاهم صورهم وهيئاتهم المختلفة.","الْغَفَّار":"كثير المغفرة، يغفر الذنوب مرة بعد مرة لمن تاب إليه.","الْقَهَّار":"الذي قهر كل شيء ودانت له الخلائق، فلا يخرج أحد عن قهره.","الْوَهَّاب":"كثير العطاء والهبات بلا مقابل، يهب لعباده ما يشاؤون.","الرَّزَّاق":"الذي يرزق جميع خلقه ويوصل إليهم أرزاقهم.","الْفَتَّاح":"الذي يفتح أبواب الرحمة والرزق، ويفصل بين عباده بالحق.","الْعَلِيم":"الذي أحاط علمه بكل شيء ظاهراً وخفياً.","الْقَابِض":"الذي يقبض الرزق والأرواح بحكمته، ويمسكها بعدله.","الْبَاسِط":"الذي يبسط الرزق والرحمة لمن يشاء من عباده.","الْخَافِض":"الذي يخفض من يشاء بعدله وحكمته، ويذل المتكبرين.","الرَّافِع":"الذي يرفع أهل الإيمان والعلم درجات، ويرفع من يشاء بحكمته.","الْمُعِزّ":"الذي يعز من يشاء بطاعته وإيمانه، ويهب العزة لمن أراد.","الْمُذِلّ":"الذي يذل من يشاء بعدله، ويخفض الظالمين والمتكبرين.","السَّمِيع":"الذي يسمع كل الأصوات ظاهرها وخفيها، لا يخفى عليه شيء.","الْبَصِير":"الذي يرى كل شيء ويبصر دقائق الأمور، لا يخفى عليه شيء.","الْحَكَم":"صاحب الحكم والقضاء العادل، الذي يحكم بين عباده بالحق.","الْعَدْل":"الذي لا يظلم أحداً ولا يجور في حكمه، ويعطي كل ذي حق حقه.","اللَّطِيف":"الذي يلطف بعباده ويوصل إليهم مصالحهم من حيث لا يعلمون.","الْخَبِير":"العليم بخفايا الأمور وبواطنها، لا يخفى عليه عمل عباده.","الْحَلِيم":"الذي لا يعجل بالعقوبة على من عصاه، بل يمهل ويصفح.","الْعَظِيم":"ذو العظمة التامة في ذاته وصفاته، التي لا تحيط بها العقول.","الْغَفُور":"كثير المغفرة، يستر الذنوب ويعفو عنها.","الشَّكُور":"الذي يشكر القليل من طاعة عباده ويجزيهم عليه أضعافاً.","الْعَلِيّ":"المرتفع فوق كل شيء بذاته وقدره وقهره.","الْكَبِير":"ذو الكبرياء والعظمة المطلقة، أكبر من كل شيء.","الْحَفِيظ":"الذي يحفظ كل شيء، ويحفظ عباده من الهلاك والشر.","الْمُقِيت":"الذي يخلق الأقوات ويوصلها إلى كل المخلوقات.","الْحَسِيب":"الكافي لعباده، والمحاسب لهم على أعمالهم.","الْجَلِيل":"ذو الجلال والعظمة والهيبة.","الْكَرِيم":"كثير الخير والعطاء، ومع كرمه يعفو ويصفح.","الرَّقِيب":"المطلع على كل شيء، الذي لا يغيب عنه ما يفعله عباده.","الْمُجِيب":"الذي يجيب دعاء الداعين إذا دعوه، ويعطي السائلين.","الْوَاسِع":"الذي وسع علمه وفضله وعطاؤه كل شيء.","الْحَكِيم":"صاحب الحكمة التامة في خلقه وأمره وشرعه.","الْوَدُود":"المحب لعباده المؤمنين، والمحبوب في قلوبهم.","الْمَجِيد":"ذو المجد والعظمة والشرف الكامل.","الْبَاعِث":"الذي يبعث الخلق بعد الموت للحساب، ويبعث الرسل إلى الناس.","الشَّهِيد":"الذي لا يغيب عنه شيء، وهو شاهد على كل شيء.","الْحَقّ":"الثابت الذي لا يزول، وهو الحق في ذاته وأفعاله ووعده.","الْوَكِيل":"الكافي لمن توكل عليه، المتولي لأمور عباده.","الْقَوِيّ":"صاحب القوة التامة التي لا يعجزها شيء.","الْمَتِين":"شديد القوة، ذو القوة المتينة التي لا تُنال.","الْوَلِيّ":"الناصر والمتولي لأمور عباده المؤمنين.","الْحَمِيد":"المحمود في ذاته وأفعاله، المستحق للحمد.","الْمُحْصِي":"الذي أحصى كل شيء بعلمه، فلا يفوته شيء.","الْمُبْدِئ":"الذي بدأ الخلق وأوجدهم ابتداءً.","الْمُعِيد":"الذي يعيد الخلق بعد فنائهم للحساب والجزاء.","الْمُحْيِي":"الذي يهب الحياة للأحياء، ويحيي الموتى يوم البعث.","الْمُمِيت":"الذي يقبض الأرواح ويميت الأحياء بحكمته.","الْحَيّ":"الدائم الحياة الذي لا يموت، وحياته كاملة لا تنقطع.","الْقَيُّوم":"القائم بنفسه، والمقيم لغيره، الذي يدبّر كل شيء.","الْوَاجِد":"الغني الذي لا يفتقر، يجد كل ما يريده.","الْمَاجِد":"ذو المجد الواسع والشرف الرفيع.","الْوَاحِد":"المنفرد بذاته وصفاته وأفعاله، لا شريك له.","الصَّمَد":"السيد الذي يُصمد إليه في الحوائج، ولا يحتاج إلى أحد.","الْقَادِر":"صاحب القدرة التامة، يفعل ما يشاء ولا يعجزه شيء.","الْمُقْتَدِر":"التام القدرة، الذي يقدر على كل شيء بلا عجز.","الْمُقَدِّم":"الذي يقدّم ما يشاء من خلقه بحكمته.","الْمُؤَخِّر":"الذي يؤخر ما يشاء بحكمته وعدله.","الأَوَّل":"الذي ليس قبله شيء، وهو سابق كل شيء في الوجود.","الآخِر":"الذي ليس بعده شيء، الباقي بعد فناء كل شيء.","الظَّاهِر":"الظاهر بآياته وأدلته، تُعرف عظمته بظهور أفعاله.","الْبَاطِن":"المحتجب عن الحواس، المطلع على خفايا الأشياء وبواطنها.","الْوَالِي":"المالك المتصرف في الكون، المدبّر لأمور الخلق.","الْمُتَعَالِي":"العلي الذي تتنزه ذاته وصفاته عن كل نقص ومشابهة للخلق.","الْبَرّ":"كثير الإحسان واللطف بعباده، ويجزي على القليل كثيراً.","التَّوَّاب":"الذي يقبل توبة عباده كلما رجعوا إليه، ويكثر قبول التوبة.","الْمُنْتَقِم":"الذي ينتقم من الظالمين الذين يصرّون على الظلم والعصيان.","الْعَفُوّ":"الذي يمحو الذنوب ويعفو عنها، فيتجاوز عن المسيئين.","الرَّؤُوف":"شديد الرأفة واللطف بعباده، ورأفته أعظم من رأفة الوالدين.","مَالِكُ الْمُلْك":"المالك لكل الملك، يؤتي الملك من يشاء وينزعه ممن يشاء.","ذُو الْجَلَالِ وَالإِكْرَام":"صاحب العظمة والجلال، المستحق للإكرام والتعظيم.","الْمُقْسِط":"العادل في حكمه، الذي يقيم القسط ويعطي كل ذي حق حقه.","الْجَامِع":"الذي يجمع الخلق ليوم لا ريب فيه، ويجمع المتفرقات.","الْغَنِيّ":"الذي لا يحتاج إلى أحد، وكل الخلق محتاجون إليه.","الْمُغْنِي":"الذي يغني من يشاء من عباده ويعطيهم الكفاية.","الْمَانِع":"الذي يمنع ما يشاء بحكمته، ويحفظ عباده من الضر.","الضَّارّ":"الذي يقدّر الضر والبلاء حكمة وعدلاً، وكل ما يقع فبإذنه.","النَّافِع":"الذي يوصل النفع لعباده ويصرف عنهم الضر بإذنه.","النُّور":"الذي نوّر السماوات والأرض، وهدى بنوره من يشاء.","الْهَادِي":"الذي يهدي عباده إلى الطريق المستقيم بتوفيقه.","الْبَدِيع":"الذي أوجد الأشياء على غير مثال سابق، بديع الخلق والصنع.","الْبَاقِي":"الدائم الذي لا يفنى ولا يزول، وبقاؤه أبدي.","الْوَارِث":"الباقي بعد فناء كل شيء، الذي يرث الأرض ومن عليها.","الرَّشِيد":"الذي يرشد عباده ويهديهم إلى الصواب، وتدبيره كله رشد.","الصَّبُور":"الذي يحلم ويمهل ولا يعجل بالعقوبة، ويصبر على عباده."};
+/* calendar mode: hijri | greg */
+let calMode=LS.get('sakina_cal')||'hijri';
+function setCalMode(m){calMode=m==='greg'?'greg':'hijri';LS.set('sakina_cal',calMode);renderCalendar()}
+/* device clock preference: 12h or 24h */
+const H12=new Intl.DateTimeFormat(undefined,{hour:'numeric'}).resolvedOptions().hour12;
 /* ============ Init ============ */
 function startApp(){$('onboard').style.display='none';LS.set('sakina_onboarded','1');initApp();autoLocate(true)}
 function initApp(){
