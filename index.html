@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#103d60"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>نبض الصحة للحياة | Pulse of Health for Life</title>
   <!-- Tailwind CSS -->
 <script>
@@ -213,6 +213,9 @@ var __Html5QrcodeLibrary__;(()=>{var t={449:function(t,e,r){!function(t){"use st
       body { background: #fff !important; color: #000 !important; }
     }
   </style>
+<style>
+html,body{max-width:100%;overflow-x:clip;min-height:100%;overscroll-behavior-x:none}body{touch-action:manipulation}button,input,select,textarea{max-width:100%;box-sizing:border-box}main,.view-section,.theme-card,.theme-subtle{min-width:0}button{min-height:38px}input:not([type=checkbox]),select,textarea{font-size:16px!important}textarea{resize:vertical}#app-shell header{padding-top:env(safe-area-inset-top)}#screen-login{padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom));justify-content:flex-start}nav.fixed{padding-bottom:max(9px,env(safe-area-inset-bottom));padding-top:8px}#app-shell main{padding-bottom:calc(94px + env(safe-area-inset-bottom))}.nav-btn-mobile{font-size:11px!important;min-height:53px;justify-content:center;color:var(--text-main);transition:background .18s,color .18s}.nav-btn-mobile.selected{background:#d6eee5!important;color:#08745b!important}.nav-btn-mobile.selected[data-nav=codeblue]{background:#fee2e2!important;color:#b91c1c!important}.nav-btn-desktop.selected{background:#ffffff25!important;color:white!important}.account-chip{display:flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid var(--border-color,#dbe3ea);border-radius:12px;background:var(--bg-card);font-weight:800;font-size:12px;position:relative}.account-chip span{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#bell-count{background:#b91c1c;color:white;padding:0 5px;border-radius:9px;position:absolute;top:0;inset-inline-end:0;font-size:10px}.remember-line{display:flex!important;align-items:center;gap:8px;flex-direction:row!important}.remember-line input{width:19px!important;margin:0!important;accent-color:#047857}#bedTools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#handover-info label{display:block;margin-top:10px}#handover-info p{margin:4px 0;overflow-wrap:anywhere}#view-sbar .theme-primary-bg>div{min-width:0}#sbar-meta{overflow-wrap:anywhere}#view-calculators .calc-tab{white-space:normal;padding:13px 5px;font-size:12px}#view-calculators .fields{gap:12px}.official-source{padding:12px;border:1px solid #059669;border-radius:12px;color:#047857;background:#e5f7ef;font-weight:700;display:block;text-decoration:none}.result-box{padding:20px;text-align:center;font-weight:800;font-size:20px;border:1px solid #a5d6c4;border-radius:16px;color:#047857}.central-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}.central-card{padding:16px;border:1px solid var(--border-color,#dce3eb);border-radius:18px;background:var(--bg-card)}#notice{position:relative;z-index:2;font-weight:900}.locked #app-shell{visibility:hidden;pointer-events:none}.locked #global-cb-banner{visibility:hidden}.locked #screen-lock{visibility:visible}#profile-info{overflow-wrap:anywhere}#view-beds input{min-width:0}#view-staff table{min-width:520px}#view-staff .overflow-x-auto{max-width:100%;overflow-x:auto}#view-calculators #warning{color:#991b1b;background:#fee2e2;padding:12px;border:1px solid #fca5a5;border-radius:12px;font-weight:800}#view-calculators #warning[hidden]{display:none}[hidden]{display:none!important}#conn-notice{font-size:11px}#view-profile button{min-height:48px}.central-session nav,.central-session aside,.central-session #bell{display:none!important}@media(max-width:640px){#app-shell header>div:last-child{gap:8px;padding:10px}#app-shell header .account-chip{max-width:150px}#app-shell header select{font-size:14px!important}#view-calculators #calc-iv .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.theme-card{overflow-wrap:anywhere}#view-sbar .theme-primary-bg{padding:16px}#screen-login .w-full.max-w-md{margin-top:auto;margin-bottom:auto}#view-home .grid{min-width:0}}
+</style>
 </head>
 <body class="min-h-screen flex flex-col antialiased">
 
@@ -285,9 +288,9 @@ var __Html5QrcodeLibrary__;(()=>{var t={449:function(t,e,r){!function(t){"use st
 <label>اسم المشرف<input id="first" maxlength="36"></label><label>القسم<input id="unit" maxlength="24" value="Ward 4B"></label></div>
 <label><span data-i18n="health">الرقم الصحي</span><input required id="login-id" autocomplete="username" dir="ltr" maxlength="32"></label>
 <label><span data-i18n="secret">كلمة السر</span><input id="password" type="password" required autocomplete="current-password"></label>
-<button class="act" id="enter"></button>
+<label class="remember-line"><input id="remember" type="checkbox"> <span data-i18n="remember">تذكّر دخولي على جهاز شخصي</span></label><small data-i18n="remember_hint">الأجهزة المشتركة: اترك الخيار مغلقاً. يبقى القفل التلقائي مفعّلاً.</small><button class="act" id="enter"></button>
 <button type="button" class="act soft" id="scanBadge" onclick="app.openBadgeLoginModal()" data-i18n="btn_badge_login">مسح البطاقة الصحية</button>
-<small id="loginNote" role="status"></small></form>
+<button type="button" class="act soft" onclick="app.loginHelp()" data-i18n="forgot">نسيت كلمة السر؟</button><small id="loginNote" role="status"></small></form>
         </div>
       </div>
 
@@ -494,11 +497,10 @@ var __Html5QrcodeLibrary__;(()=>{var t={449:function(t,e,r){!function(t){"use st
       <nav class="flex-1 p-3 space-y-1.5 overflow-y-auto">
         <button data-nav="home" onclick="app.navigate('home')" class="nav-btn-desktop w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold transition"><i data-lucide="home" class="w-5 h-5"></i> <span data-i18n="nav_home">الرئيسية</span></button>
         <button data-nav="staff" id="sidebar-nav-staff" onclick="app.navigate('staff')" class="nav-btn-desktop hidden w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold bg-amber-500/20 text-amber-200 hover:bg-amber-500/30 transition"><i data-lucide="users" class="w-5 h-5"></i> <span data-i18n="nav_staff">معلومات المناوبين</span></button>
+        <button data-nav="beds" onclick="app.navigate('beds')" class="nav-btn-desktop w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold"><i data-lucide="bed-double" class="w-5 h-5"></i><span data-i18n="beds">الأسرة</span></button>
         <button data-nav="scanner" onclick="app.navigate('scanner')" class="nav-btn-desktop w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold transition"><i data-lucide="qr-code" class="w-5 h-5"></i> <span data-i18n="nav_qr">مسح وتوليد QR</span></button>
         <button data-nav="calculators" onclick="app.navigate('calculators')" class="nav-btn-desktop w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold transition"><i data-lucide="calculator" class="w-5 h-5"></i> <span data-i18n="nav_calc">الحاسبات الطبية</span></button>
         <button data-nav="codeblue" onclick="app.navigate('codeblue')" class="nav-btn-desktop w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-red-200 hover:bg-emergency/30 transition"><i data-lucide="siren" class="w-5 h-5"></i> <span data-i18n="nav_cb">كود بلو</span></button>
-        <button data-nav="audit" onclick="app.navigate('audit')" class="nav-btn-desktop w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold transition"><i data-lucide="shield-check" class="w-5 h-5"></i> <span data-i18n="nav_audit">سجل التدقيق</span></button>
-        <button data-nav="impact" onclick="app.navigate('impact')" class="nav-btn-desktop w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold transition"><i data-lucide="bar-chart-3" class="w-5 h-5"></i> <span data-i18n="nav_impact">الأثر وبنك الدواء</span></button>
       </nav>
 
       <div class="p-4 border-t border-white/10 space-y-2.5 bg-black/15">
@@ -527,8 +529,8 @@ var __Html5QrcodeLibrary__;(()=>{var t={449:function(t,e,r){!function(t){"use st
           </div>
 
           <div class="flex flex-wrap items-center gap-1.5">
-<button class="act soft" id="demo"></button><button class="act soft" id="summary" data-i18n="summary">ملخص الشفت PDF</button>
-<button class="act soft lg:hidden" onclick="app.logout()" data-i18n="out">خروج</button>
+<button class="account-chip" onclick="app.navigate('profile')" aria-label="Account"><i data-lucide="user-round" class="w-5 h-5"></i><span id="account-name">حسابي</span></button><button id="bell" class="account-chip" onclick="app.navigate('notifications')" aria-label="Notifications"><i data-lucide="bell" class="w-5 h-5"></i><span id="bell-count" hidden>0</span></button>
+
 
             <!-- Theme Selector -->
             <select id="header-theme-select" onchange="app.setTheme(this.value)" class="theme-subtle border rounded-lg px-2 py-1 text-[11px] font-bold focus:outline-none">
@@ -581,12 +583,13 @@ var __Html5QrcodeLibrary__;(()=>{var t={449:function(t,e,r){!function(t){"use st
             </div>
           </div>
 
-          <div id="dash"></div><div id="bed-map"></div><div id="notifications"></div>
+          <div id="dash"></div><div id="today-tasks"></div><button class="act soft w-full" onclick="app.navigate('beds')" data-i18n="open_beds">عرض الأسرة والمرضى</button>
+        </section><section id="view-beds" class="view-section hidden space-y-4"><div class="theme-card border rounded-2xl p-4"><label for="bed-search" data-i18n="search_bed">ابحث برقم السرير أو الأحرف الأولى</label><input id="bed-search" class="theme-input w-full border rounded-xl p-3 mt-2" autocomplete="off" type="search"></div><div id="bed-map"></div>
           <!-- Patients List + Real Empty State -->
           <div class="theme-card border rounded-3xl p-4 sm:p-5 shadow-sm space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h3 class="text-base font-extrabold flex items-center gap-2"><i data-lucide="lock" class="w-4 h-4 text-emerald"></i> <span data-i18n="patients_title">قائمة المرضى (مشفّرة للخصوصية)</span></h3>
+                <h3 class="text-base font-extrabold flex items-center gap-2"><i data-lucide="lock" class="w-4 h-4 text-emerald"></i> <span data-i18n="patients_title">قائمة المرضى</span></h3>
                 <p class="text-[11px] theme-muted" data-i18n="patients_sub">تُعرض الأحرف الأولى ورقم السرير فقط</p>
               </div>
               <div class="flex flex-wrap items-center gap-2">
@@ -669,7 +672,7 @@ var __Html5QrcodeLibrary__;(()=>{var t={449:function(t,e,r){!function(t){"use st
           <div class="theme-primary-bg rounded-3xl p-5 shadow-md flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
               <button onclick="app.navigate('home')" class="p-2 rounded-xl bg-white/15 hover:bg-white/25"><i data-lucide="arrow-right" class="w-5 h-5"></i></button>
-<div id="bedTools"></div><div id="handover-info" class="w-full"></div>              <div>
+              <div>
                 <h2 id="sbar-title" class="font-extrabold text-lg">SBAR</h2>
                 <p id="sbar-meta" class="text-xs text-slate-300 font-mono"></p>
               </div>
@@ -680,6 +683,7 @@ var __Html5QrcodeLibrary__;(()=>{var t={449:function(t,e,r){!function(t){"use st
             </div>
           </div>
 
+          <div id="bedTools"></div><div id="handover-info" class="w-full"></div><div id="draft-status" class="theme-muted text-xs" role="status"></div>
           <div class="space-y-3">
             <div class="theme-card border rounded-2xl p-4 border-s-4 border-s-emerald">
               <label class="block text-xs font-extrabold text-emerald mb-1.5">S - Situation / الوضع الحالي</label>
@@ -771,50 +775,37 @@ var __Html5QrcodeLibrary__;(()=>{var t={449:function(t,e,r){!function(t){"use st
         <section id="view-calculators" class="view-section hidden space-y-4 max-w-2xl mx-auto">
           <div class="theme-card border rounded-3xl overflow-hidden shadow-md">
             <div class="theme-primary-bg px-5 py-4"><h2 class="font-extrabold text-lg" data-i18n="nav_calc">الحاسبات الطبية</h2></div>
-<div class="fields p-5" id="guard"><strong>Allergy Guard</strong>
+            <div class="grid grid-cols-3 border-b text-xs font-bold theme-subtle">
+              <button onclick="app.switchCalc('dosage')" id="tab-dosage" class="calc-tab py-3 border-b-2 border-emerald text-emerald" data-i18n="calc_dose">جرعة بالوزن</button>
+              <button onclick="app.switchCalc('iv')" id="tab-iv" class="calc-tab py-3 border-b-2 border-transparent theme-muted" data-i18n="calc_iv">السوائل</button>
+              <button onclick="app.switchCalc('scales')" id="tab-scales" class="calc-tab py-3 border-b-2 border-transparent theme-muted" data-i18n="calc_unit">تحويل وحدات</button>
+            </div>
+            <div id="calc-dosage" class="p-5 space-y-3">
+              <div class="grid grid-cols-2 gap-3">
+                <div><label class="text-xs font-bold theme-muted">Weight (kg)</label><input id="dose-w" type="number" min="0" step="any" inputmode="decimal" placeholder="—" oninput="app.calcDosage()" class="theme-input w-full rounded-xl border px-3 py-2 text-sm font-bold" /></div>
+                <div><label class="text-xs font-bold theme-muted">Dose (mcg/kg/min)</label><input id="dose-d" type="number" min="0" step="any" inputmode="decimal" placeholder="—" oninput="app.calcDosage()" class="theme-input w-full rounded-xl border px-3 py-2 text-sm font-bold" /></div>
+                <div><label class="text-xs font-bold theme-muted">Drug (mg)</label><input id="dose-mg" type="number" min="0" step="any" inputmode="decimal" placeholder="—" oninput="app.calcDosage()" class="theme-input w-full rounded-xl border px-3 py-2 text-sm font-bold" /></div>
+                <div><label class="text-xs font-bold theme-muted">Volume (mL)</label><input id="dose-ml" type="number" min="0" step="any" inputmode="decimal" placeholder="—" oninput="app.calcDosage()" class="theme-input w-full rounded-xl border px-3 py-2 text-sm font-bold" /></div>
+              </div>
+              <div class="theme-subtle border rounded-2xl p-4 text-center"><p class="text-xs theme-muted mb-2" data-i18n="calc_formula">معدل الضخ</p><p id="dose-res" class="text-2xl font-extrabold text-emerald">—</p></div>
+              
+            </div>
+            <div id="calc-iv" class="p-5 space-y-3 hidden">
+              <div class="grid grid-cols-3 gap-2">
+                <div><label class="text-xs font-bold theme-muted">Volume (mL)</label><input id="iv-v" type="number" min="0" step="any" inputmode="decimal" placeholder="—" oninput="app.calcIV()" class="theme-input w-full rounded-xl border px-3 py-2 text-sm font-bold" /></div>
+                <div><label class="text-xs font-bold theme-muted">Hours</label><input id="iv-h" type="number" min="0" step="any" inputmode="decimal" placeholder="—" oninput="app.calcIV()" class="theme-input w-full rounded-xl border px-3 py-2 text-sm font-bold" /></div>
+                <div><label class="text-xs font-bold theme-muted">Drop Factor</label><select id="iv-f" onchange="app.calcIV()" class="theme-input w-full rounded-xl border px-2 py-2 text-sm font-bold"><option value="20">20</option><option value="15">15</option><option value="60">60</option></select></div>
+              </div>
+              <div class="theme-subtle border rounded-2xl p-4 text-center"><p class="text-xs theme-muted mb-2" data-i18n="iv_formula">معدل السوائل</p><p id="iv-res" class="text-xl font-extrabold text-emerald">—</p></div>
+              
+            </div>
+            <div id="calc-scales" class="p-5 space-y-4 hidden"><label data-i18n="conversion">تحويل كتلة الدواء (ليس وصفة)</label><input id="unit-value" type="number" min="0" step="any" inputmode="decimal" class="theme-input border rounded-xl p-3 w-full" oninput="app.convertUnits()"><select id="unit-from" class="theme-input border rounded-xl p-3 w-full" onchange="app.convertUnits()"><option>g</option><option selected>mg</option><option>mcg</option></select><div id="unit-result" class="result-box">—</div></div><div class="fields p-5" id="guard"><strong data-i18n="allergy_guard">حارس الحساسية</strong><a class="official-source" href="https://sdi.sfda.gov.sa/" target="_blank" rel="noopener noreferrer" data-i18n="sfda">مرجع الدواء الرسمي — الهيئة العامة للغذاء والدواء (SFDA)</a>
 <label><span data-i18n="patient">المريض</span><select id="case"></select></label>
 <label><span data-i18n="drug">الدواء أو المحلول</span><input id="med" list="meds" maxlength="80"></label><datalist id="meds"></datalist>
 <label><span id="limitLabel"></span><input type="number" step="any" min="0" id="limit"></label>
 <small data-i18n="disclaimer">للعرض فقط</small>
 <div role="alert" id="warning" hidden></div>
-<label id="because" hidden><span data-i18n="reason">سبب التجاوز السريري</span><textarea id="reason" maxlength="500"></textarea></label></div>            <div class="grid grid-cols-3 border-b text-xs font-bold theme-subtle">
-              <button onclick="app.switchCalc('dosage')" id="tab-dosage" class="calc-tab py-3 border-b-2 border-emerald text-emerald">Dosage</button>
-              <button onclick="app.switchCalc('iv')" id="tab-iv" class="calc-tab py-3 border-b-2 border-transparent theme-muted">IV Drip</button>
-              <button onclick="app.switchCalc('scales')" id="tab-scales" class="calc-tab py-3 border-b-2 border-transparent theme-muted">GCS / NEWS2 (جزئي • تجريبي)</button>
-            </div>
-            <div id="calc-dosage" class="p-5 space-y-3">
-              <div class="grid grid-cols-2 gap-3">
-                <div><label class="text-xs font-bold theme-muted">Weight (kg)</label><input id="dose-w" type="number" value="70" oninput="app.calcDosage()" class="theme-input w-full rounded-xl border px-3 py-2 text-sm font-bold" /></div>
-                <div><label class="text-xs font-bold theme-muted">Dose (mcg/kg/min)</label><input id="dose-d" type="number" value="5" oninput="app.calcDosage()" class="theme-input w-full rounded-xl border px-3 py-2 text-sm font-bold" /></div>
-                <div><label class="text-xs font-bold theme-muted">Drug (mg)</label><input id="dose-mg" type="number" value="250" oninput="app.calcDosage()" class="theme-input w-full rounded-xl border px-3 py-2 text-sm font-bold" /></div>
-                <div><label class="text-xs font-bold theme-muted">Volume (mL)</label><input id="dose-ml" type="number" value="250" oninput="app.calcDosage()" class="theme-input w-full rounded-xl border px-3 py-2 text-sm font-bold" /></div>
-              </div>
-              <div class="theme-subtle border rounded-2xl p-4 text-center"><p id="dose-res" class="text-2xl font-extrabold text-emerald">21.0 mL/hr</p></div>
-              <button onclick="app.guarded('dosage')" class="w-full py-2.5 rounded-xl bg-emerald text-white font-bold text-xs" data-i18n="btn_save_calc">توثيق في سجل التدقيق</button>
-            </div>
-            <div id="calc-iv" class="p-5 space-y-3 hidden">
-              <div class="grid grid-cols-3 gap-2">
-                <div><label class="text-xs font-bold theme-muted">Volume (mL)</label><input id="iv-v" type="number" value="1000" oninput="app.calcIV()" class="theme-input w-full rounded-xl border px-3 py-2 text-sm font-bold" /></div>
-                <div><label class="text-xs font-bold theme-muted">Hours</label><input id="iv-h" type="number" value="8" oninput="app.calcIV()" class="theme-input w-full rounded-xl border px-3 py-2 text-sm font-bold" /></div>
-                <div><label class="text-xs font-bold theme-muted">Drop Factor</label><select id="iv-f" onchange="app.calcIV()" class="theme-input w-full rounded-xl border px-2 py-2 text-sm font-bold"><option value="20">20</option><option value="15">15</option><option value="60">60</option></select></div>
-              </div>
-              <div class="theme-subtle border rounded-2xl p-4 text-center"><p id="iv-res" class="text-xl font-extrabold text-emerald">125.0 mL/hr | 42 gtt/min</p></div>
-              <button onclick="app.guarded('iv')" class="w-full py-2.5 rounded-xl bg-emerald text-white font-bold text-xs" data-i18n="btn_save_calc">توثيق في سجل التدقيق</button>
-            </div>
-            <div id="calc-scales" class="p-5 space-y-4 hidden">
-              <div class="grid grid-cols-3 gap-2">
-                <select id="gcs-e" onchange="app.calcGCS()" class="theme-input rounded-xl border p-2 text-xs font-bold"><option value="4">E4</option><option value="3">E3</option><option value="2">E2</option><option value="1">E1</option></select>
-                <select id="gcs-v" onchange="app.calcGCS()" class="theme-input rounded-xl border p-2 text-xs font-bold"><option value="5">V5</option><option value="4">V4</option><option value="3">V3</option><option value="2">V2</option><option value="1">V1</option></select>
-                <select id="gcs-m" onchange="app.calcGCS()" class="theme-input rounded-xl border p-2 text-xs font-bold"><option value="6">M6</option><option value="5">M5</option><option value="4">M4</option><option value="3">M3</option><option value="2">M2</option><option value="1">M1</option></select>
-              </div>
-              <div class="theme-subtle border rounded-xl p-3 text-center font-extrabold text-emerald" id="gcs-res">GCS: 15 / 15</div>
-              <div class="grid grid-cols-3 gap-2 pt-2 border-t" style="border-color: var(--border-col);">
-                <select id="n2-rr" onchange="app.calcNEWS2()" class="theme-input rounded-xl border p-2 text-xs font-bold"><option value="0">RR Normal</option><option value="2">RR High (+2)</option><option value="3">RR Crit (+3)</option></select>
-                <select id="n2-spo2" onchange="app.calcNEWS2()" class="theme-input rounded-xl border p-2 text-xs font-bold"><option value="0">SpO2 ≥96%</option><option value="2">92-93% (+2)</option><option value="3">≤91% (+3)</option></select>
-                <select id="n2-hr" onchange="app.calcNEWS2()" class="theme-input rounded-xl border p-2 text-xs font-bold"><option value="0">HR Normal</option><option value="2">111-130 (+2)</option><option value="3">≥131 (+3)</option></select>
-              </div>
-              <div class="theme-subtle border rounded-xl p-3 text-center font-extrabold" id="news2-res">NEWS2: 0 — Low Risk</div>
-            </div>
+<label id="because" hidden><span data-i18n="reason">سبب التجاوز السريري</span><textarea id="reason" maxlength="500"></textarea></label><button onclick="app.guardedCurrent()" class="act" data-i18n="btn_save_calc">توثيق في سجل التدقيق</button></div>
           </div>
         </section>
 
@@ -833,24 +824,23 @@ var __Html5QrcodeLibrary__;(()=>{var t={449:function(t,e,r){!function(t){"use st
         </section>
 
         <!-- IMPACT & DRUG BANK VIEW -->
-        <section id="view-impact" class="view-section hidden space-y-4 max-w-4xl mx-auto">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="rounded-3xl p-5 bg-gradient-to-br from-navy to-red-900 text-white shadow-md">
-              <p class="text-xs text-red-200 font-bold" data-i18n="imp_before">التسليم الورقي التقليدي</p>
-              <p class="text-3xl font-extrabold mt-1">12 min</p>
-            </div>
-            <div class="rounded-3xl p-5 bg-gradient-to-br from-emerald-dark to-emerald text-white shadow-md">
-              <p class="text-xs text-emerald-100 font-bold" data-i18n="imp_after">التسليم عبر QR المشفّر</p>
-              <p class="text-3xl font-extrabold mt-1">&lt; 2 min (-83%)</p>
-            </div>
-          </div>
-          <div class="theme-card border rounded-3xl p-5 shadow-sm space-y-3">
-            <h3 class="font-extrabold text-base" data-i18n="drug_bank_title">بنك المعلومات الدوائية (High-Alert Drugs)</h3>
-            <div id="drug-bank-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"></div>
-          </div>
-        </section>
+        <div id="drug-bank-list" hidden></div>
 
-      </main>
+      <section id="view-profile" class="view-section hidden space-y-4 max-w-2xl mx-auto">
+<div class="theme-primary-bg rounded-3xl p-5"><h2 class="text-xl font-extrabold" data-i18n="account">حسابي الصحي</h2><p id="profile-info" class="mt-2"></p></div>
+<div class="theme-card border rounded-3xl p-4 grid gap-3">
+<button class="act soft" id="profile-central" hidden onclick="app.navigate('central')" data-i18n="central">لوحة الإدارة</button>
+<button class="act soft" id="profile-staff" hidden onclick="app.navigate('staff')" data-i18n="nav_staff">إدارة الموظفين</button>
+<button class="act soft" id="profile-audit" onclick="app.navigate('audit')" data-i18n="nav_audit">سجل التدقيق</button>
+<button class="act soft" id="summary" data-i18n="summary">ملخص الشفت PDF</button>
+<button class="act soft" onclick="app.changePassword()" data-i18n="change_password">تغيير كلمة السر</button>
+<button class="act soft" onclick="app.supportRequest()" data-i18n="support">الدعم الفني</button>
+<button class="act soft" onclick="app.installApp()" data-i18n="install">تثبيت التطبيق</button>
+<button class="act soft" onclick="app.lockSessionNow()" data-i18n="lock_now">قفل الشاشة</button>
+<button class="act" onclick="app.logout()" data-i18n="out">خروج</button></div></section>
+<section id="view-notifications" class="view-section hidden space-y-4"><div id="notifications"></div><div id="transfer-list"></div></section>
+<section id="view-central" class="view-section hidden space-y-4"><div id="central-panel"></div></section>
+</main>
     </div>
 
     <!-- Mobile Bottom Nav -->
@@ -858,10 +848,10 @@ var __Html5QrcodeLibrary__;(()=>{var t={449:function(t,e,r){!function(t){"use st
       <div class="grid grid-cols-5 gap-1">
         <button data-nav="home" onclick="app.navigate('home')" class="nav-btn-mobile flex flex-col items-center gap-0.5 py-1 rounded-xl text-[10px] font-bold"><i data-lucide="home" class="w-5 h-5"></i><span data-i18n="nav_home">الرئيسية</span></button>
         <button data-nav="staff" id="mobile-nav-staff" onclick="app.navigate('staff')" class="nav-btn-mobile hidden flex-col items-center gap-0.5 py-1 rounded-xl text-[10px] font-bold text-amber-600"><i data-lucide="users" class="w-5 h-5"></i><span data-i18n="nav_staff_short">المناوبين</span></button>
+        <button data-nav="beds" onclick="app.navigate('beds')" class="nav-btn-mobile flex flex-col items-center gap-0.5 py-1 rounded-xl text-[10px] font-bold"><i data-lucide="bed-double" class="w-5 h-5"></i><span data-i18n="beds">الأسرة</span></button>
         <button data-nav="scanner" id="mobile-nav-qr" onclick="app.navigate('scanner')" class="nav-btn-mobile flex flex-col items-center gap-0.5 py-1 rounded-xl text-[10px] font-bold"><i data-lucide="qr-code" class="w-5 h-5"></i><span>QR</span></button>
         <button data-nav="codeblue" onclick="app.navigate('codeblue')" class="nav-btn-mobile flex flex-col items-center gap-0.5 py-1 rounded-xl text-[10px] font-bold text-emergency"><i data-lucide="siren" class="w-5 h-5"></i><span data-i18n="nav_cb">كود بلو</span></button>
         <button data-nav="calculators" onclick="app.navigate('calculators')" class="nav-btn-mobile flex flex-col items-center gap-0.5 py-1 rounded-xl text-[10px] font-bold"><i data-lucide="calculator" class="w-5 h-5"></i><span data-i18n="nav_calc_short">حاسبة</span></button>
-        <button data-nav="audit" onclick="app.navigate('audit')" class="nav-btn-mobile flex flex-col items-center gap-0.5 py-1 rounded-xl text-[10px] font-bold"><i data-lucide="shield-check" class="w-5 h-5"></i><span data-i18n="nav_audit_short">السجل</span></button>
       </div>
     </nav>
   </div>
@@ -970,7 +960,7 @@ let initializeApp,getAuth,signInAnonymously,signInWithCustomToken,getFirestore,d
         nav_cb: 'كود بلو', nav_audit: 'سجل التدقيق', nav_audit_short: 'السجل', nav_impact: 'الأثر وبنك الدواء',
         shift_elapsed_lbl: 'مدة الشفت الحالي:',
         kpi_patients: 'المرضى', kpi_ready: 'جاهزية SBAR', kpi_critical: 'حالات حرجة',
-        patients_title: 'قائمة المرضى (مشفّرة للخصوصية)', patients_sub: 'تُعرض الأحرف الأولى ورقم السرير فقط',
+        patients_title: 'قائمة المرضى', patients_sub: 'تُعرض الأحرف الأولى ورقم السرير فقط',
         empty_patients: 'لا يوجد مرضى مسجلين حالياً',
         empty_patients_sub: 'اضغط على زر «إضافة مريض جديد» لتوليد رمز QR مشفّر وبدء التسليم.',
         filter_all: 'الكل', filter_critical: 'حالة حرجة', filter_isolation: 'عزل', filter_pending: 'بانتظار التسليم',
@@ -1066,12 +1056,7 @@ let initializeApp,getAuth,signInAnonymously,signInWithCustomToken,getFirestore,d
       }
     };
 
-    const DRUG_BANK = [
-      { name: 'Heparin', dilution: '25,000 units / 250 mL NS/D5W', reversal: 'Protamine Sulfate' },
-      { name: 'Insulin Regular', dilution: '100 units / 100 mL NS (1 unit/mL)', reversal: 'Dextrose 50% (D50W)' },
-      { name: 'Potassium Chloride (KCl)', dilution: 'Never IV Push; slow diluted infusion', reversal: 'Calcium Gluconate' },
-      { name: 'Norepinephrine', dilution: '4 mg / 250 mL D5W (Central line)', reversal: 'Phentolamine' }
-    ];
+    const DRUG_BANK = [];
 
 
 
@@ -1214,7 +1199,6 @@ refresh();
             ${canAdd ? `
               <div class="flex flex-wrap items-center justify-center gap-2 pt-2">
                 <button onclick="app.openPatientModal()" class="px-4 py-2.5 rounded-xl bg-emerald hover:bg-emerald-dark text-white text-xs font-extrabold">+ ${t('btn_add_patient')}</button>
-                <button onclick="app.addDemoPatient()" class="px-4 py-2.5 rounded-xl theme-card border text-xs font-bold">${t('btn_demo_patient')}</button>
               </div>
             ` : ''}
           </div>`;
@@ -1227,7 +1211,7 @@ refresh();
           <div>
             <p class="font-extrabold text-sm sm:text-base">${esc(p.bed)} — ${esc(p.initials)} <span class="text-xs font-normal theme-muted">(${esc(p.ward)})</span></p>
             <div class="flex flex-wrap gap-1.5 mt-1.5">
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${p.confirmed ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">${p.confirmed ? 'SBAR OK' : 'Pending'}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${p.confirmed ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">${p.confirmed ? ar('تم التسليم','SBAR OK') : ar('بانتظار التسليم','Pending')}</span>
               ${p.allergy && p.allergy !== 'NKA' ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-100 text-emergency">${esc(p.allergy)}</span>` : ''}
               ${p.isolation ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-700">Isolation</span>` : ''}
               ${p.critical ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emergency text-white">Critical</span>` : ''}
@@ -1505,7 +1489,7 @@ Object.assign(I18N.ar,{summary:'ملخص الشفت PDF',out:'خروج',nav_staf
 Object.assign(I18N.en,{health:'Health ID',secret:'Password',summary:'Shift PDF',out:'Sign out',patient:'Patient',drug:'Drug or fluid',reason:'Clinical override reason',nav_staff:'Staff management',badge_modal_title:'Scan staff card',badge_step1_desc:'Scan to fill your health ID, then enter your password.',th_id:'Health ID',disclaimer:'Demo only • Enter the approved limit for this drug and unit. Limited text matching.'})
 const verify=async(e,p)=>{try{await authSdk.reauthenticateWithCredential(auth.currentUser,authSdk.EmailAuthProvider.credential(emailFor(e.id),p));return true}catch{return false}}
 const issue=id=>id+':'+random()
-const allowed=(admin=false)=>state.loggedIn&&online&&!frozen&&$('screen-lock').classList.contains('hidden')&&me?.enabled===true&&me.role!=='intern'&&(!admin||me.role==='charge_nurse')
+const allowed=(admin=false)=>state.loggedIn&&online&&!frozen&&$('screen-lock').classList.contains('hidden')&&me?.enabled===true&&!mustChange&&['rn','charge_nurse'].includes(me.role)&&(!admin||me.role==='charge_nurse')
 $('login-id').oninput=()=>{pendingBadge=null;$('loginNote').textContent=''}
 $('access').onsubmit=async ev=>{ev.preventDefault();if(busy)return;busy=true;try{await cloudLogin()}finally{busy=false}}
 function refresh(){
@@ -1514,10 +1498,9 @@ function refresh(){
  $('enter').textContent=t('btn_login');$('enter').disabled=!sdkReady
  const intern=state.profile.role==='intern',ro=intern||!!frozen
  $('notice').hidden=!ro;$('notice').textContent=(frozen?ar('عرض اللجنة • لقطة ثابتة','Demo snapshot')+' | ':'')+(intern?role('intern')+' • ':'')+ar('قراءة فقط — لا يمكن التعديل','Read only — editing disabled')
- $('demo').textContent=frozen?ar('إنهاء العرض','Exit demo'):ar('عرض اللجنة','Demo mode')
  $('role-badge-header').style.cssText='background:'+tones[state.profile.role]+';color:white'
  document.querySelectorAll('#btn-shift-toggle,#btn-delete-patient,#btn-add-patient-top,#btn-confirm-sbar,#view-calculators button[onclick*="guarded"],#view-codeblue button,#view-codeblue input,#view-codeblue textarea').forEach(el=>el.disabled=ro)
- $('mobile-nav-qr').classList.remove('hidden');$('mobile-nav-qr').parentElement.style.gridTemplateColumns='repeat('+(state.profile.role==='charge_nurse'?6:5)+',1fr)'
+ $('mobile-nav-staff').classList.add('hidden');$('mobile-nav-staff').classList.remove('flex');$('mobile-nav-qr').classList.remove('hidden');$('mobile-nav-qr').parentElement.style.gridTemplateColumns='repeat(5,1fr)'
  document.querySelectorAll('button[onclick*=cards]').forEach(b=>b.disabled=!!frozen);people();if(state.currentBed&&state.patients[state.currentBed])toolsForBed(state.patients[state.currentBed])
  check()
 }
@@ -1551,7 +1534,7 @@ function people(){
  row.innerHTML=face(e)+'<div style="flex:1;min-width:135px"><strong>'+esc(e.name)+'</strong> · <bdi>'+esc(e.id)+'</bdi><br>'+esc(e.ward)+' · <b style="color:'+tones[e.role]+'">'+role(e.role)+'</b><br>'+status(e)+'</div>'
  function btn(label,fn){const b=document.createElement('button');b.className='act soft';b.textContent=label;b.onclick=fn;row.append(b)}
  if(!frozen){
- btn(ar('الملف','Profile'),()=>staffDetail(e));btn(ar('تعديل','Edit'),()=>edit(e));if(e.uid!==me.uid&&e.role!=='charge_nurse')btn(e.enabled?'تعطيل الحساب':'تفعيل الحساب',()=>saveEmployee(e,{...e},e.enabled?'تعطيل':'تفعيل'))
+ btn(ar('الملف','Profile'),()=>staffDetail(e));btn(ar('تعديل','Edit'),()=>edit(e));if(e.uid!==me.uid&&e.role!=='charge_nurse'){btn(ar('إعادة كلمة السر','Reset password'),()=>app.resetStaff(e));}if(e.uid!==me.uid&&e.role!=='charge_nurse')btn(e.enabled?'تعطيل الحساب':'تفعيل الحساب',()=>saveEmployee(e,{...e},e.enabled?'تعطيل':'تفعيل'))
  if(!frozen&&e.enabled&&e.active&&(!e.expiresAt||e.expiresAt>Date.now()))btn(ar('إبطال','Revoke'),()=>change(e,'إبطال'))
  btn(ar('تجديد','Renew'),()=>change(e,'تجديد'))
  if(e.id!==state.profile.id&&e.role!=='charge_nurse')btn(ar('حذف','Delete'),()=>change(e,'حذف'))
@@ -1573,7 +1556,7 @@ async function edit(old){
  <label>الرقم الصحي<input name="id" required maxlength="32" value="${esc(old?.id)}" ${old?'readonly':''}></label>
  <label>القسم<input name="ward" required maxlength="24" value="${esc(old?.ward??state.profile.ward)}"></label>
  <label>الدور<select name="role">${Object.keys(tones).filter(r=>old?.role==='charge_nurse'?r==='charge_nurse':r!=='charge_nurse').map(r=>'<option value="'+r+'" '+(r===(old?.role||'rn')?'selected':'')+'>'+role(r)+'</option>').join('')}</select></label>
- <label>كلمة السر ${old?'• لتغييرها استخدم إدارة Authentication من Firebase':''}<input type="password" autocomplete="new-password" name="pw" minlength="8" ${old?'disabled':'required'}></label>
+ <label>كلمة السر ${old?'• إعادة التعيين من إدارة الموظفين':''}<input type="password" autocomplete="new-password" name="pw" minlength="8" ${old?'disabled':'required'}></label>
  <label>انتهاء البطاقة (اختياري)<input type="date" name="expires" value="${old?.expiresAt?new Date(old.expiresAt).toISOString().slice(0,10):''}"></label><label>صورة الموظف<input name="photo" type="file" accept="image/*"></label>`,'حفظ')
  if(!f)return
  try{
@@ -1629,11 +1612,6 @@ $('summary').onclick=()=>{
  paper.innerHTML='<h1>'+t('app_name')+' • '+ar('ملخص الشفت','Shift summary')+'</h1>'+esc(state.profile.ward)+' · '+esc(state.profile.name)+' · '+new Date(frozen||Date.now()).toLocaleString()+'<p>'+t('kpi_patients')+' '+ps.length+' | SBAR '+ps.filter(p=>p.confirmed).length+'/'+ps.length+' | '+t('kpi_critical')+' '+ps.filter(p=>p.critical).length+' | '+$('shift-elapsed').textContent+'</p>'+ps.map(p=>`<article><b>${esc(p.bed)} · ${esc(p.initials)} · ${esc(p.ward)} · ${p.confirmed?'✓ SBAR':t('filter_pending')}</b><p>${t('p_allergy')} • ${esc(p.allergy)}</p>${['s','b','a','r'].map(k=>'<p><b>'+k.toUpperCase()+'</b> — '+esc(p[k]||'–')+'</p>').join('')}</article>`).join('')
  printNow()
 }
-$('demo').onclick=async()=>{
- if(frozen){if(await twice('إنهاء عرض اللجنة'))location.reload();return}
- app.cancelHoldCB();frozen=Date.now();clearInterval(shiftInt);clearInterval(cbTimerInt);clearInterval(beepInt)
- updateRoleUI();renderPatients()
-}
 function cases(){
  const before=$('case').value
  $('case').replaceChildren(new Option(ar('اختر المريض','Select patient'),''))
@@ -1669,12 +1647,12 @@ app.switchCalc=k=>{switchTab(k);calc=k;$('limit').value='';$('reason').value='';
 app.guarded=async k=>{
  if(!allowed()||calc!==k)return
  const {p,med,unit,limit,value,alerts}=check(),reason=val('reason'),d=k==='dosage'
- if(!p||!med)return fail('اختر المريض وأدخل الدواء أو المحلول')
+ if(!p||!med)return fail(ar('اختر المريض وأدخل الدواء أو المحلول','Select patient and medication or fluid'))
  const inputs=(d?['dose-w','dose-d','dose-mg','dose-ml']:['iv-v','iv-h','iv-f']).map(id=>+val(id))
  if(!inputs.every(x=>x>0&&Number.isFinite(x))||!Number.isFinite(value))return fail('تحقق من القيم')
  d?app.calcDosage():app.calcIV()
  const result=$(d?'dose-res':'iv-res').textContent
- if(/Infinity|NaN|^0\.0 /.test(result))return fail('تحقق من القيم ودقة الناتج')
+ if(result==='—'||/Infinity|NaN|^0\.0 /.test(result))return fail('تحقق من القيم ودقة الناتج')
  if(alerts.length){
  if(!reason){$('reason').focus();return fail('سبب التجاوز السريري إلزامي')}
  if(!await twice(alerts.join(' • ')+' — '+reason)||!allowed()||state.patients[p.bed]!==p)return
@@ -1716,16 +1694,17 @@ async function connectCloud(){
   const base='https://www.gstatic.com/firebasejs/13.5.1/firebase-'
   ;[appSdk,authSdk,dbSdk]=await Promise.all(['app','auth','database'].map(k=>import(base+k+'.js')))
   const f=appSdk.initializeApp(firebaseConfig)
-  auth=authSdk.getAuth(f);await authSdk.setPersistence(auth,authSdk.inMemoryPersistence)
-  await auth.authStateReady();if(auth.currentUser)await authSdk.signOut(auth)
+  auth=authSdk.getAuth(f);await auth.authStateReady()
   db=dbSdk.getDatabase(f)
   const secondary=appSdk.initializeApp(firebaseConfig,'provision')
   secondaryAuth=authSdk.getAuth(secondary);await authSdk.setPersistence(secondaryAuth,authSdk.inMemoryPersistence)
+  try{const fs=await import(base+'functions.js');callFn=async(name,data={})=>(await fs.httpsCallable(fs.getFunctions(f),name)(data)).data}catch{}
   sdkReady=true;refresh()
   unsubConnection=dbSdk.onValue(dbSdk.ref(db,'.info/connected'),snap=>{
    online=snap.val()===true
    cloudBadge(online?'Firebase • '+ar('متصل','Connected'):ar('غير متصل بالقاعدة','Database offline'),online)
-   if(state.loggedIn&&!frozen){refresh();renderExtras();$('conn-notice').textContent=online?ar('نسخة تجريبية • متصل • '+state.profile.ward,'Demo • Connected • '+state.profile.ward):ar('الاتصال منقطع — التعديلات متوقفة','Offline — editing paused');$('conn-notice').style.background=online?'#d1fae5':'#fee2e2'}
+   if(online&&auth.currentUser&&!state.loggedIn&&!busy&&!restoring){restoreLogin()}
+   if(state.loggedIn&&!frozen&&!centralRole()){refresh();renderExtras();$('conn-notice').textContent=online?ar('متصل • '+state.profile.ward,'Connected • '+state.profile.ward):ar('الاتصال منقطع — التعديلات متوقفة','Offline — editing paused');$('conn-notice').style.background=online?'#d1fae5':'#fee2e2'}
   })
  }catch(e){console.error(e);sdkReady=false;cloudBadge(ar('تعذّر تهيئة Firebase','Firebase setup failed'));refresh()}
 }
@@ -1740,8 +1719,11 @@ async function cloudLogin(){
  const id=val('login-id').toUpperCase(),pw=$('password').value
  if(!valid(id)||!pw)return fail('تحقق من الرقم الصحي وكلمة السر')
  try{
+  await authSdk.setPersistence(auth,$('remember').checked?authSdk.browserLocalPersistence:authSdk.browserSessionPersistence);
   const {user:u}=await authSdk.signInWithEmailAndPassword(auth,emailFor(id),pw)
   user=u
+  const central=await findCentral(u.uid);if(central){if(pendingBadge||central.id!==id)throw new Error('Invalid central account');$('password').value='';await signCentral(central,u);return}
+  await loadDepartments();
   const results=await Promise.all(Object.keys(DEPTS).map(async d=>({d,p:(await dbSdk.get(accountPath(d,u.uid))).val()})))
   const matches=results.filter(x=>x.p?.enabled===true&&x.p.id===id)
   if(matches.length!==1||!tones[matches[0].p.role])throw new Error('No assigned profile')
@@ -1750,7 +1732,7 @@ async function cloudLogin(){
    department=d;me={...p,uid:u.uid};await audit('رفض بطاقة الدخول • رمز أو صلاحية غير صحيحة','أمان').catch(()=>{});throw new Error('Invalid card')
   }
   failedLogin=0;loginAfter=0;department=d;me={...p,uid:u.uid};employees={[u.uid]:me}
-  $('password').value='';await signedIn(me,pendingBadge?'QR + Password':'Password')
+  $('password').value='';if(await requirePasswordChange())return;await signedIn(me,pendingBadge?'QR + Password':'Password');await checkPasswordStatus()
  }catch(e){console.warn(e.code||e.message);failedLogin++;if(failedLogin>=5)loginAfter=Date.now()+30000
   if(state.loggedIn){await leave();return}
   await authSdk.signOut(auth).catch(()=>{});me=null;department='';user=null
@@ -1758,7 +1740,7 @@ async function cloudLogin(){
  }
 }
 function listen(path,fn,critical=true){
- listeners.push(dbSdk.onValue(at(path),snap=>{if(!frozen)fn(snap.val())},e=>{console.error('Read denied',path,e.code);if(critical&&state.loggedIn)leave()}))
+ listeners.push(dbSdk.onValue(at(path),snap=>{if(online)lastSynced=Date.now();if(!frozen)fn(snap.val())},e=>{console.error('Read denied',path,e.code);if(critical&&state.loggedIn)leave()}))
 }
 async function signedIn(e,method){
  state.profile={name:e.name,id:e.id,role:e.role,ward:DEPTS[department]};session=e.revision;state.loggedIn=true
@@ -1782,9 +1764,9 @@ async function signedIn(e,method){
  listen('incidents',o=>{incidents=o||{};renderExtras()})
  $('screen-login').classList.add('hidden');$('app-shell').classList.remove('hidden');$('app-shell').classList.add('flex')
  $('home-welcome').textContent=ar('مرحباً، ','Welcome, ')+e.name
- $('conn-notice').textContent=ar('نسخة تجريبية • متصل • ','Demo • Connected • ')+DEPTS[department]
+ $('conn-notice').textContent=ar('متصل • ','Connected • ')+DEPTS[department]
  updateRoleUI();startLockTimer();app.navigate('home')
- await audit('Login ('+method+')','أمان').catch(e=>console.error(e))
+ if(method!=='Session')await audit('Login ('+method+')','أمان').catch(e=>console.error(e))
 }
 let leaving=false
 async function leave(){if(leaving)return;leaving=true;state.loggedIn=false;listeners.splice(0).forEach(fn=>fn());clearInterval(lockInt);clearInterval(shiftInt);clearInterval(cbTimerInt);clearInterval(beepInt);await authSdk?.signOut(auth).catch(()=>{});location.reload()}
@@ -1877,7 +1859,7 @@ async function sendHandover(){
  const next={...p};delete next.confirmed;for(const k of fields)next[k]=val('sbar-'+k).slice(0,4000)
  const hid=dbSdk.push(at('handovers/'+p.token)).key,due=$('handover-due').value
  const record={hid,bed:p.bed,token:p.token,sender:actor(),receiver:{uid:recipient.uid,id:recipient.id,name:recipient.name},startedAt:stamp(),status:'pending',medications:val('handover-meds'),tasks:val('handover-tasks'),dueAt:due?new Date(due).getTime():0,deadlineAt:$('handover-deadline').value?new Date($('handover-deadline').value).getTime():0,sbar:Object.fromEntries(fields.map(k=>[k,next[k]]))}
- if(await writeChanges({['patients/'+p.bed]:next,['handovers/'+p.token+'/'+hid]:record},'إرسال تسليم '+p.bed+' إلى '+recipient.id,'تسليم')){showToast('تم الإرسال بانتظار المستلم','success');app.navigate('home')}
+ if(await writeChanges({['patients/'+p.bed]:next,['handovers/'+p.token+'/'+hid]:record},'إرسال تسليم '+p.bed+' إلى '+recipient.id,'تسليم')){await clearDraft(p);showToast('تم الإرسال بانتظار المستلم','success');app.navigate('home')}
 }
 async function receiveHandover(p,h){
  if(!allowed()||h.receiver.uid!==me.uid||h.status!=='pending'||!await twice('استلام السرير '+p.bed))return
@@ -1887,7 +1869,7 @@ async function discharge(){const p=state.patients[state.currentBed];if(!p||!allo
 function panel(id,title,content){$(id).innerHTML='<div class="theme-card border rounded-3xl p-4 space-y-3"><h3 class="font-extrabold">'+title+'</h3>'+content+'</div>'}
 const action=(label,id)=>'<button class="act soft" id="'+id+'">'+esc(label)+'</button>'
 function renderExtras(){
- if(!state.loggedIn||!me)return
+ if(!state.loggedIn||!me||centralRole())return
  const ps=rows(state.patients),pending=ps.filter(p=>latest(p)?.status!=='complete'),actual=Object.keys(beds).length,active=rows(roster).filter(r=>r.enabled&&shiftStatus[r.uid]?.active),admin=me.role==='charge_nurse'
  state.staff=active.map(r=>({...r,startTime:dateText(shiftStatus[r.uid].startedAt),status:'Active'}));renderStaff()
  if(admin)panel('dash','ملخص القسم — '+esc(DEPTS[department]),'<div class="grid grid-cols-2 sm:grid-cols-4 gap-2">'+[['المناوبون',active.length],['الإشغال',actual?Math.round(ps.length/actual*100)+'%':'—'],['بانتظار التسليم',pending.length],['حرجة',ps.filter(p=>p.critical).length]].map(([k,v])=>'<div class="theme-subtle border rounded-xl p-3"><p class="text-xs">'+k+'</p><b class="text-xl">'+v+'</b></div>').join('')+'</div><p class="text-xs theme-muted">'+ps.filter(p=>!p.assignedUid).length+' مريض دون توزيع • '+pending.filter(p=>latest(p)?.deadlineAt&&latest(p).deadlineAt<Date.now()).length+' تسليم متأخر</p>')
@@ -1918,7 +1900,7 @@ function renderExtras(){
  panel('notifications','الإشعارات',alerts.length?alerts.map(x=>'<p class="theme-subtle border rounded-xl p-2 text-sm">'+esc(x)+'</p>').join(''):'<p class="theme-muted text-sm">لا توجد إشعارات حالياً.</p>')
  if(admin)renderReports();else $('reports').replaceChildren()
  if(!$('view-sbar').classList.contains('hidden'))renderHandover()
- renderIncidents()
+ renderIncidents();extrasV2(alerts)
 }
 async function assignBed(p){
  const options=rows(roster).filter(e=>e.enabled&&e.role==='rn').map(e=>'<option value="'+esc(e.uid)+'" '+(e.uid===p.assignedUid?'selected':'')+'>'+esc(e.name)+'</option>').join('')
@@ -1997,6 +1979,183 @@ function renderIncidents(){
   b.onclick=()=>{paper.innerHTML='<h1>تقرير كود بلو تجريبي</h1><p>'+esc(DEPTS[department])+' • '+esc(i.location)+'</p><p>البلاغ '+esc(dateText(i.startedAt))+' | الوصول '+esc(dateText(i.arrivedAt))+' | الإنهاء '+esc(dateText(i.closedAt))+'</p><p>سبب الإنهاء: '+esc(i.reason)+'</p>'+rows(i.events).sort((a,b)=>a.at-b.at).map(e=>'<p>'+esc(dateText(e.at))+' • '+esc(e.name)+' ('+esc(e.role)+') • '+esc(e.message)+'</p>').join('');printNow()};el.append(b)
  }
 }
+
+// V2: account navigation, private-device session, secured drafts and administrative functions.
+let callFn=null,restoring=false,mustChange=false,activeView='home',draftTimer=null,installPrompt=null,lastSynced=0,sessionReady=false;
+const centralRole=()=>['hospital_admin','tech_support'].includes(me?.role);
+const extra={forgot:['نسيت كلمة السر؟','Forgot password?'],remember:['تذكّر دخولي على جهاز شخصي','Remember me on a private device'],remember_hint:['الأجهزة المشتركة: اترك الخيار مغلقاً. يبقى القفل التلقائي مفعّلاً.','Shared devices: leave this off. Auto-lock remains enabled.'],beds:['الأسرة','Beds'],open_beds:['عرض الأسرة والمرضى','View beds and patients'],search_bed:['ابحث برقم السرير أو الأحرف الأولى','Search bed or patient initials'],account:['حسابي الصحي','My account'],central:['لوحة الإدارة','Administration'],support:['الدعم الفني','Technical support'],lock_now:['قفل الشاشة','Lock screen'],install:['تثبيت التطبيق','Install app'],change_password:['تغيير كلمة السر','Change password'],allergy_guard:['حارس الحساسية','Allergy Guard'],sfda:['مرجع الدواء الرسمي — الهيئة العامة للغذاء والدواء (SFDA)','Official Saudi drug reference — SFDA'],calc_dose:['جرعة بالوزن','Weight-based dose'],calc_iv:['السوائل','IV fluids'],calc_unit:['تحويل وحدات','Unit conversion'],conversion:['تحويل كتلة الدواء (ليس وصفة)','Drug mass conversion (not a prescription)'],calc_formula:['معدل الضخ = الجرعة × الوزن × 60 ÷ التركيز (ميكروغرام/مل).','Infusion rate = dose × weight × 60 ÷ concentration (mcg/mL).'],iv_formula:['مل/ساعة = الحجم ÷ الساعات. قطرات/دقيقة = المعدل × عامل التقطير ÷ 60.','mL/hr = volume ÷ hours. Drops/min = rate × drop factor ÷ 60.'],g_calc_t:['٤. الحاسبات الطبية ومرجع الدواء','4. Calculators and drug reference'],g_calc_d:['حاسبة الضخ والتقطير وتحويل الوحدات؛ راجع نشرة SFDA والبروتوكول المعتمد.','Infusion, drip rate and unit conversion; check the SFDA leaflet and approved protocol.'],disclaimer:['حساب رياضي فقط. راجع نشرة الدواء في SFDA وبروتوكول المنشأة المعتمد. فحص الحساسية بالاسم محدود ولا يغني عن التحقق الصيدلي.','Arithmetic only. Check the SFDA leaflet and approved local protocol. Name-based screening is limited; verify with pharmacy.'],patients_title:['قائمة المرضى','Patient list']};
+for(const [id,a,b] of [['dose-w','الوزن (kg)','Weight (kg)'],['dose-d','الجرعة (mcg/kg/min)','Dose (mcg/kg/min)'],['dose-mg','كمية الدواء (mg)','Drug (mg)'],['dose-ml','الحجم (mL)','Volume (mL)'],['iv-v','الحجم (mL)','Volume (mL)'],['iv-h','الزمن (ساعة)','Hours'],['iv-f','عامل التقطير','Drop factor']]){const key='label_'+id;extra[key]=[a,b];const el=$(id).parentElement.querySelector('label');if(el)el.dataset.i18n=key;}
+for(const [k,[a,b]] of Object.entries(extra)){I18N.ar[k]=a;I18N.en[k]=b}
+function safePref(k,v){try{if(v!==undefined)localStorage.setItem(k,v);return localStorage.getItem(k)}catch{return null}}
+$('remember').checked=safePref('nabd.private')==='yes';
+$('remember').onchange=()=>safePref('nabd.private',$('remember').checked?'yes':'no');
+if($('remember').checked)$('login-id').value=safePref('nabd.healthid')||'';
+const baseNavigate=app.navigate.bind(app);
+app.navigate=function(v){
+ if(centralRole()&&!['central','profile'].includes(v))return;
+ if(v==='central'&&!centralRole())return;
+ activeView=v;
+ baseNavigate(v);
+ const target=v==='sbar'?'beds':v;
+ document.querySelectorAll('[data-nav]').forEach(b=>{b.classList.toggle('selected',b.dataset.nav===target);if(b.dataset.nav===target)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ if(v==='profile')profileUI();
+ if(v==='central')loadCentral();
+ if(v==='notifications')loadTransfers();
+ if(v==='beds')applyBedSearch();
+ if(v==='sbar')translateGenerated();
+ window.scrollTo(0,0);
+};
+function profileUI(){
+ if(!me)return;
+ const label=centralRole()?(me.role==='hospital_admin'?ar('إدارة المستشفى','Hospital administration'):ar('الدعم الفني','Technical support')):role(me.role);
+ $('account-name').textContent=me.name.split(' ')[0]||me.id;
+ $('profile-info').textContent=me.name+' • '+me.id+' • '+label+(department?' • '+state.profile.ward:'');
+ $('profile-central').hidden=!centralRole();$('profile-staff').hidden=me.role!=='charge_nurse';$('profile-audit').hidden=centralRole();$('summary').hidden=centralRole();
+ if(centralRole())$('role-badge-header').textContent=label;
+}
+function rememberIdentity(){
+ if($('remember').checked)safePref('nabd.healthid',me.id);else {try{localStorage.removeItem('nabd.healthid')}catch{}}
+}
+const lockOriginal=app.lockSessionNow.bind(app),unlockOriginal=app.unlockSession.bind(app);
+app.lockSessionNow=()=>{if(!state.loggedIn)return;lockOriginal();document.body.classList.add('locked');$('app-shell').inert=true;clearTimeout(draftTimer);};
+app.unlockSession=async()=>{await unlockOriginal();if($('screen-lock').classList.contains('hidden')){document.body.classList.remove('locked');$('app-shell').inert=false;touchActivity();if(centralRole()&&activeView==='central')loadCentral();}};
+let lastActivity=Date.now();
+function touchActivity(){if(state.loggedIn&&$('screen-lock').classList.contains('hidden')){lastActivity=Date.now();lockSec=120}}
+document.addEventListener('pointerdown',touchActivity,{passive:true});document.addEventListener('keydown',touchActivity,{passive:true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&state.loggedIn&&Date.now()-lastActivity>=120000)app.lockSessionNow()});
+setInterval(()=>{if(state.loggedIn&&Date.now()-lastActivity>=120000&&!document.body.classList.contains('locked'))app.lockSessionNow()},1000);
+const rootGet=async path=>{try{return (await dbSdk.get(dbSdk.ref(db,path))).val()}catch{return null}};
+async function findCentral(uid){const p=await rootGet('centralRoles/'+uid);return p?.enabled===true&&['hospital_admin','tech_support'].includes(p.role)?{...p,uid}:null}
+async function loadDepartments(){const d=await rootGet('departmentDirectory');for(const [k,v] of Object.entries(d||{})){if(v.enabled&&valid(k))DEPTS[k]=v.name;else if(v.enabled===false)delete DEPTS[k]}}
+async function restoreLogin(){
+ if(restoring||!auth.currentUser||state.loggedIn)return;restoring=true;
+ try{
+  const u=auth.currentUser;user=u;const c=await findCentral(u.uid);
+  if(c){await signCentral(c,u,true);app.lockSessionNow();return}
+  await loadDepartments();const matches=(await Promise.all(Object.keys(DEPTS).map(async d=>({d,p:(await dbSdk.get(accountPath(d,u.uid))).val()})))).filter(x=>x.p?.enabled===true&&tones[x.p.role]&&emailFor(x.p.id)===u.email);
+  if(matches.length!==1)throw new Error('No profile');
+  const {d,p}=matches[0];department=d;me={...p,uid:u.uid};employees={[u.uid]:me};if(await requirePasswordChange())return;
+  document.body.classList.add('locked');$('app-shell').inert=true;
+  await signedIn(me,'Session');app.lockSessionNow();await checkPasswordStatus();
+ }catch(e){console.warn('Session restore',e.code||e.message);await authSdk.signOut(auth).catch(()=>{});document.body.classList.remove('locked');$('app-shell').inert=false;state.loggedIn=false;me=null;$('screen-login').classList.remove('hidden');$('app-shell').classList.add('hidden')}
+ finally{restoring=false}
+}
+async function requirePasswordChange(){
+ const status=await rootGet('accountStatus/'+me.uid);if(status?.mustChange!==true)return false;mustChange=true;await app.changePassword(true);if(mustChange)await authSdk.signOut(auth).catch(()=>{});mustChange=false;me=null;department='';return true;
+}
+async function signCentral(c,u,restored=false){
+ me=c;user=u;department='';if(await requirePasswordChange())return;state.profile={name:c.name,id:c.id,role:c.role,ward:''};state.loggedIn=true;document.body.classList.add('central-session');$('screen-login').classList.add('hidden');$('app-shell').classList.remove('hidden');$('app-shell').classList.add('flex');profileUI();$('conn-notice').textContent=ar('متصل • لوحة الإدارة','Connected • Administration');rememberIdentity();startLockTimer();touchActivity();
+ if(restored){app.lockSessionNow();activeView='central';baseNavigate('central')}else app.navigate('central');
+ try{listeners.push(dbSdk.onValue(dbSdk.ref(db,'centralRoles/'+u.uid),snap=>{const p=snap.val();if(!p?.enabled||p.role!==c.role||p.id!==c.id)leave()},()=>leave()))}catch{}
+ await checkPasswordStatus();
+}
+const oldRefresh=updateRoleUI;
+updateRoleUI=function(){if(centralRole()){profileUI();return}oldRefresh();profileUI();if(state.loggedIn){rememberIdentity();if(!sessionReady){sessionReady=true;touchActivity()}}};
+const originalApply=applyI18n;applyI18n=function(){
+ if(centralRole()){document.documentElement.lang=state.lang;document.documentElement.dir=state.lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-i18n]').forEach(el=>{if(I18N[state.lang][el.dataset.i18n])el.textContent=t(el.dataset.i18n)});$('header-lang-label').textContent=ar('EN','عربي');profileUI();if(activeView==='central')loadCentral()}else originalApply();
+ translateGenerated();
+};
+const labels={'خريطة الأسرة':'Bed map','إضافة سرير':'Add bed','لم تُضف أسرة للقسم بعد.':'No beds have been added.','متاح':'Available','حرج':'Critical','عزل':'Isolation','بانتظار التسليم':'Pending handover','مستقر':'Stable','توزيع':'Assign','غير موزّع':'Unassigned','الإشعارات':'Notifications','لا توجد إشعارات حالياً.':'No notifications.','المناوبون':'On duty','الإشغال':'Occupancy','حرجة':'Critical','تسليم الشفت الثنائي':'Two-way handover','المسؤول عن السرير:':'Assigned nurse:','لم يحدد':'Not assigned','تم التسليم والاستلام':'Handover accepted','تسليم متأخر':'Overdue handover','بانتظار تأكيد المستلم':'Awaiting receiver','الممرض المستلم':'Receiving nurse','اختر المستلم':'Select receiver','الأدوية والمتابعة':'Medication and follow-up','المهام المعلقة':'Pending tasks','موعد التسليم المتوقع (اختياري)':'Handover deadline (optional)','موعد المهمة (اختياري)':'Task due (optional)','إتمام المهام المعلقة':'Complete pending tasks','تأكيد استلام الشفت':'Accept handover','إرسال التسليم للمستلم':'Send to receiver','تجديد رمز السرير':'Renew bed QR','إبطال رمز السرير':'Revoke bed QR','تقارير البلاغات السابقة':'Previous incidents','محاكاة فقط — استخدم قناة الطوارئ الرسمية في الحالات الحقيقية.':'Simulation only — use official emergency channels for real events.','Weight (kg)':'الوزن (kg)','Dose (mcg/kg/min)':'الجرعة (mcg/kg/min)','Drug (mg)':'كمية الدواء (mg)','Volume (mL)':'الحجم (mL)','Hours':'الزمن (ساعة)','Drop Factor':'عامل التقطير','Full Department Audit Log':'سجل القسم الكامل','My Activity Audit Log':'سجل نشاطي','SBAR OK':'تم التسليم','Pending':'قيد الانتظار','Isolation':'عزل','Critical':'حرج','Active':'نشط'};
+function translateGenerated(){
+ // Translate interface labels only; never clinical notes or employee names.
+ const selectors='#dash h3,#dash .theme-subtle p,#bed-map h3,#bed-map button,#bed-map button p,#handover-info b,#handover-info label,#handover-info option[value=""],#handover-info button,#bedTools button,#notifications h3,#notifications .theme-muted,#view-codeblue b,#codeblue-disclaimer,#view-calculators label,#audit-scope-label,#btn-confirm-sbar';
+ document.querySelectorAll(selectors).forEach(e=>{if(e.dataset.i18n)return;for(const n of e.childNodes){if(n.nodeType!==3)continue;const x=n.textContent.trim();if(!x)continue;const dict=state.lang==='en'?labels:Object.fromEntries(Object.entries(labels).map(([a,b])=>[b,a]));if(dict[x])n.textContent=dict[x]}});
+}
+function applyBedSearch(){
+ const q=$('bed-search').value.trim().toLowerCase();
+ $('bed-cells')?.querySelectorAll(':scope > div').forEach(e=>e.hidden=!!q&&!e.textContent.toLowerCase().includes(q));
+ $('patient-list-container').querySelectorAll(':scope > *').forEach(e=>e.hidden=!!q&&!e.textContent.toLowerCase().includes(q));
+}
+$('bed-search').addEventListener('input',applyBedSearch);
+function extrasV2(alerts){
+ const cnt=$('bell-count');cnt.textContent=String(alerts.length);cnt.hidden=!alerts.length;
+ if(!lastSynced&&online)lastSynced=Date.now();
+ const connection=$('conn-notice');connection.textContent=online?ar('متصل • آخر مزامنة: ','Connected • Last sync: ')+new Date(lastSynced).toLocaleTimeString(state.lang==='ar'?'ar-SA':'en-GB',{hour:'2-digit',minute:'2-digit'}):ar('غير متصل — الحفظ متوقف','Offline — saving paused');
+ const tasks=rows(state.patients).filter(p=>{const h=latest(p);return h?.tasks&&!h.taskDone&&(me.role==='charge_nurse'||h.receiver?.uid===me.uid)});
+ $('today-tasks').replaceChildren();
+ const box=document.createElement('div');box.className='theme-card border rounded-2xl p-4 space-y-2';box.innerHTML='<h3 class="font-extrabold">'+ar('مهام الشفت','Shift tasks')+'</h3>';
+ if(!tasks.length){const p=document.createElement('p');p.className='theme-muted text-sm';p.textContent=ar('لا توجد مهام معلقة','No pending tasks');box.append(p)}
+ for(const p of tasks){const h=latest(p),b=document.createElement('button');b.className='act soft w-full text-start';b.textContent=p.bed+' • '+h.tasks+(h.dueAt?' • '+dateText(h.dueAt):'');b.onclick=()=>app.openSBAR(p.bed);box.append(b)}
+ $('today-tasks').append(box);applyBedSearch();translateGenerated();profileUI();
+}
+const origRenderPatients=renderPatients;renderPatients=function(){origRenderPatients();applyBedSearch()};
+function positive(ids){return ids.map(id=>$(id).value.trim()).every(v=>v!==''&&Number.isFinite(Number(v))&&Number(v)>0)}
+function displayNum(n){return Number(n.toPrecision(6)).toString()}
+app.guardedCurrent=()=>app.guarded(calc);
+app.calcDosage=()=>{const a=['dose-w','dose-d','dose-mg','dose-ml'];const [w,d,mg,ml]=a.map(id=>+$(id).value);const n=d*w*60*ml/(mg*1000);$('dose-res').textContent=positive(a)&&Number.isFinite(n)&&n>0?displayNum(n)+' mL/hr':'—'};
+app.calcIV=()=>{const a=['iv-v','iv-h','iv-f'];const [v,h,f]=a.map(id=>+$(id).value);const n=v/h,g=n*f/60;$('iv-res').textContent=positive(a)&&Number.isFinite(n)&&Number.isFinite(g)?displayNum(n)+' mL/hr | '+Math.round(g)+' gtt/min':'—'};
+app.convertUnits=()=>{const v=Number($('unit-value').value),factor={g:1000,mg:1,mcg:0.001}[$('unit-from').value],mg=v*factor;$('unit-result').textContent=$('unit-value').value!==''&&Number.isFinite(mg)&&mg>=0?displayNum(mg/1000)+' g | '+displayNum(mg)+' mg | '+displayNum(mg*1000)+' mcg':'—'};
+const v2Switch=app.switchCalc;app.switchCalc=k=>{v2Switch(k);translateGenerated()};
+const draftIds=[...fields.map(k=>'sbar-'+k),'receiver','handover-meds','handover-tasks','handover-due','handover-deadline'];
+const draftPath=p=>'drafts/'+me.uid+'/'+p.bed;
+async function saveDraft(p,values){
+ if(!allowed()||!p||state.patients[p.bed]?.token!==p.token)return;
+ try{await dbSdk.set(at(draftPath(p)),{token:p.token,updatedAt:stamp(),values});if(state.currentBed===p.bed)$('draft-status').textContent=ar('تم حفظ المسودة في حسابك','Draft saved to your account')}
+ catch(e){if(state.currentBed===p.bed)$('draft-status').textContent=ar('تعذر حفظ المسودة — تحقق من الاتصال','Draft not saved — check connection')}
+}
+$('view-sbar').addEventListener('input',e=>{
+ if(!draftIds.includes(e.target.id)||!allowed()||$('btn-confirm-sbar').disabled)return;
+ const p=state.patients[state.currentBed];if(!p)return;clearTimeout(draftTimer);
+ const values=Object.fromEntries(draftIds.filter(id=>$(id)).map(id=>[id,$(id).value.slice(0,4000)]));
+ $('draft-status').textContent=ar('جاري حفظ المسودة…','Saving draft…');
+ draftTimer=setTimeout(()=>saveDraft(p,values),450);
+});
+const v2Open=app.openSBAR.bind(app);app.openSBAR=async bed=>{draftToken='';v2Open(bed);const p=state.patients[bed];if(!p)return;
+ $('draft-status').textContent='';if(allowed())try{const d=(await dbSdk.get(at(draftPath(p)))).val();if(state.currentBed===bed&&p.token===d?.token&&!$('btn-confirm-sbar').disabled){for(const id of draftIds){if($(id)&&typeof d.values?.[id]==='string')$(id).value=d.values[id]}$('draft-status').textContent=ar('استُعيدت مسودتك','Your draft was restored')}}catch{}
+ addTransferButton(p)
+};
+async function clearDraft(p){clearTimeout(draftTimer);try{await dbSdk.set(at(draftPath(p)),null)}catch{}}
+async function fn(name,data={}){if(['createDepartment','createManagedAccount','resetTicketPassword','recoverStaffPassword'].includes(name)){const f=await ask(ar('تأكيد كلمة السر','Confirm password'),'<input type="password" name="pw" required autocomplete="current-password">',ar('تأكيد','Confirm'));if(!f||!await verify(me,f.get('pw')))return null;await auth.currentUser.getIdToken(true);}if(['requestTransfer','acceptTransfer'].includes(name))await auth.currentUser.getIdToken(true);if(!callFn){fail(ar('تحتاج هذه الوظيفة نشر خدمات Firebase أولاً','Firebase Functions must be deployed first'));return null}try{return await callFn(name,data)}catch(e){console.warn(name,e.code);fail(ar('تعذرت العملية — تحقق من الصلاحية والاتصال','Operation failed — check access and connection'));return null}}
+async function checkPasswordStatus(){
+ const p=await rootGet('accountStatus/'+me.uid);mustChange=p?.mustChange===true;
+ if(mustChange){app.lockSessionNow();$('screen-lock').classList.add('hidden');document.body.classList.remove('locked');$('app-shell').inert=false;app.navigate('profile');await app.changePassword(true);if(mustChange)await leave()}
+}
+app.changePassword=async(force=false)=>{
+ const f=await ask(ar('تغيير كلمة السر','Change password'),'<label>'+ar('كلمة السر الحالية','Current password')+'<input type="password" name="old" required autocomplete="current-password"></label><label>'+ar('كلمة السر الجديدة (12 حرفاً على الأقل)','New password (at least 12 characters)')+'<input type="password" name="next" minlength="12" required autocomplete="new-password"></label>',ar('حفظ','Save'));if(!f)return;
+ const old=f.get('old'),next=f.get('next');$('sheet').replaceChildren();if(next.length<12||old===next||!await verify(me,old))return fail(ar('تحقق من كلمة السر','Check password'));
+ try{if(force||mustChange){await auth.currentUser.getIdToken(true);const x=await fn('changeTemporaryPassword',{password:next});if(!x)return;mustChange=false}else await authSdk.updatePassword(auth.currentUser,next);showToast(ar('تم تغيير كلمة السر. سجل الدخول مجدداً.','Password changed. Sign in again.'),'success');await leave()}catch{fail(ar('تعذر تغيير كلمة السر','Password change failed'))}
+};
+app.resetStaff=async e=>{if(!allowed(true)||!await twice(ar('إعادة كلمة السر للموظف ','Reset staff password ')+e.id))return;const f=await ask(ar('تأكيد هويتك','Verify your identity'),'<input type="password" name="pw" required autocomplete="current-password">',ar('تأكيد','Confirm'));if(!f||!await verify(me,f.get('pw')))return;await auth.currentUser.getIdToken(true);const x=await fn('resetStaffPassword',{department,uid:e.uid});if(x)await ask(ar('كلمة سر مؤقتة — سلّمها للموظف مباشرة','Temporary password — hand directly to employee'),'<p dir="ltr" class="font-mono text-center">'+esc(x.password)+'</p>',ar('إغلاق','Close'))};
+app.loginHelp=()=>ask(ar('نسيت كلمة السر؟','Forgot password?'),'<p>'+ar('تواصل مع مشرف قسمك أو الدعم الفني المعتمد. سيطلب التحقق من هويتك ويعطيك كلمة سر مؤقتة، ثم تغيّرها عند الدخول. لا ترسل كلمة سرك القديمة.','Contact your department supervisor or authorized support. They verify your identity, issue a temporary password, and you change it at sign-in. Do not share your old password.')+'</p>',ar('حسناً','OK'));
+app.supportRequest=async()=>{
+ const f=await ask(ar('طلب الدعم الفني','Support request'),'<label>'+ar('نوع المشكلة','Issue type')+'<select name="kind"><option value="login">'+ar('الدخول','Login')+'</option><option value="device">'+ar('الجهاز أو المتصفح','Device/browser')+'</option><option value="sync">'+ar('المزامنة','Sync')+'</option><option value="other">'+ar('أخرى','Other')+'</option></select></label><p>'+ar('يرسل رقمك الصحي والقسم فقط؛ لا تُرسل بيانات المرضى.','Only your health ID and department are sent; no patient data.')+'</p>',ar('إرسال','Send'));if(!f)return;const x=await fn('requestSupport',{kind:f.get('kind')});if(x)showToast(ar('تم إرسال الطلب','Request submitted')+' • '+x.id,'success')
+};
+function cardButton(container,label,fnc){const b=document.createElement('button');b.className='act soft w-full';b.textContent=label;b.onclick=fnc;container.append(b);return b}
+async function loadCentral(){
+ const target=$('central-panel');target.innerHTML='<div class="theme-primary-bg rounded-3xl p-5"><h2 class="text-xl font-extrabold">'+ar(me.role==='hospital_admin'?'إدارة المستشفى':'الدعم الفني',me.role==='hospital_admin'?'Hospital administration':'Technical support')+'</h2></div>';
+ const loading=document.createElement('div');loading.className='theme-card border rounded-2xl p-4 mt-3';loading.textContent=ar('جاري تحميل البيانات…','Loading…');target.append(loading);
+ const x=await fn('centralOverview');if(activeView!=='central'||!centralRole())return;loading.remove();
+ if(!x){target.append(document.createTextNode(ar('الخدمة غير مفعّلة بعد.','Service not enabled yet.')));return}
+ if(me.role==='hospital_admin'){
+ const grid=document.createElement('div');grid.className='central-grid mt-3';
+ for(const d of x.departments||[]){const c=document.createElement('div');c.className='central-card';c.innerHTML='<h3 class="font-extrabold">'+esc(d.name)+'</h3><p>'+ar('الأسرة','Beds')+' • '+d.beds+'</p><p>'+ar('الإشغال','Occupied')+' • '+d.occupied+'</p><p>'+ar('الموظفون','Staff')+' • '+d.staff+'</p><p>'+ar('المشرفون','Supervisors')+' • '+esc(d.supervisors.join('، ')||'—')+'</p>';grid.append(c)}target.append(grid);
+ const act=document.createElement('div');act.className='central-card grid gap-2 mt-3';target.append(act);
+ cardButton(act,ar('إضافة قسم','Add department'),async()=>{const f=await ask(ar('إضافة قسم','Add department'),'<label>'+ar('رمز القسم (مثال: MED)','Department code (e.g. MED)')+'<input required name="id" maxlength="32"></label><label>'+ar('اسم القسم','Department name')+'<input required name="name" maxlength="60"></label>',ar('إضافة','Add'));if(f&&await fn('createDepartment',{department:String(f.get('id')).toUpperCase(),name:f.get('name')}))loadCentral()});
+ cardButton(act,ar('إضافة مشرف أو دعم فني','Add supervisor or support agent'),async()=>{const f=await ask(ar('إضافة حساب','Add account'),'<label>'+ar('الاسم','Name')+'<input name="name" required maxlength="60"></label><label>'+ar('الرقم الصحي','Health ID')+'<input name="id" required maxlength="32"></label><label>'+ar('الدور','Role')+'<select name="role"><option value="charge_nurse">'+ar('مشرف القسم','Charge nurse')+'</option><option value="tech_support">'+ar('الدعم الفني','Technical support')+'</option></select></label><label>'+ar('القسم (للمشرف)','Department (supervisor)')+'<select name="department">'+(x.departments||[]).map(d=>'<option value="'+esc(d.id)+'">'+esc(d.name)+'</option>').join('')+'</select></label>',ar('إنشاء','Create'));if(!f)return;const y=await fn('createManagedAccount',Object.fromEntries(f));if(y){await ask(ar('كلمة سر مؤقتة','Temporary password'),'<p dir="ltr">'+esc(y.password)+'</p>',ar('إغلاق','Close'));loadCentral()}});
+ }
+ const recovery=document.createElement('div');recovery.className='central-card mt-3';target.append(recovery);cardButton(recovery,ar('استعادة حساب موظف','Recover staff account'),async()=>{const f=await ask(ar('التحقق من هوية الموظف','Verify employee identity'),'<label>'+ar('الرقم الصحي','Health ID')+'<input required name="id" maxlength="32"></label><label class="remember-line"><input required type="checkbox" name="verified">'+ar('تحققت من هوية الموظف وفق إجراء المنشأة','I verified their identity using the facility procedure')+'</label>',ar('إعادة كلمة السر','Reset password'));if(f){const x=await fn('recoverStaffPassword',{id:f.get('id').trim().toUpperCase(),verified:!!f.get('verified')});if(x)await ask(ar('كلمة سر مؤقتة — تسليم مباشر','Temporary password — direct handoff'),'<p dir="ltr">'+esc(x.password)+'</p>',ar('إغلاق','Close'))}});
+ const tickets=document.createElement('div');tickets.className='central-card mt-3 space-y-2';tickets.innerHTML='<h3>'+ar('طلبات الدعم الفني','Support tickets')+'</h3>';target.append(tickets);
+ for(const ticket of x.tickets||[]){const row=document.createElement('div');row.className='theme-subtle border rounded-xl p-3';row.textContent=ticket.id+' • '+ticket.kind+' • '+ticket.healthId+' • '+ticket.department+' • '+ticket.status;
+ if(ticket.status==='open'&&ticket.kind==='login'&&ticket.department)cardButton(row,ar('إعادة كلمة السر','Reset password'),async()=>{const y=await fn('resetTicketPassword',{id:ticket.id});if(y)await ask(ar('كلمة سر مؤقتة — تسليم مباشر','Temporary password — direct handoff'),'<p dir="ltr">'+esc(y.password)+'</p>',ar('إغلاق','Close'))});
+ if(ticket.status==='open')cardButton(row,ar('تم الحل','Resolve'),async()=>{if(await fn('resolveSupport',{id:ticket.id}))loadCentral()});tickets.append(row)}
+ if(!(x.tickets||[]).length)tickets.append(document.createTextNode(ar('لا توجد طلبات','No tickets')));
+}
+function addTransferButton(p){if(allowed(true)&&callFn&&!$('transfer-btn')){const b=document.createElement('button');b.id='transfer-btn';b.className='act soft';b.textContent=ar('طلب نقل المريض','Request transfer');b.onclick=()=>requestTransfer(p);$('bedTools').append(b)}}
+const origBedTools=toolsForBed;toolsForBed=function(p){origBedTools(p);addTransferButton(p)};
+async function requestTransfer(p){
+ await loadDepartments();const f=await ask(ar('طلب نقل المريض','Transfer request'),'<label>'+ar('القسم المستلم','Receiving department')+'<select name="to">'+Object.entries(DEPTS).filter(([d])=>d!==department).map(([d,n])=>'<option value="'+esc(d)+'">'+esc(n)+'</option>').join('')+'</select></label>',ar('إرسال الطلب','Request'));if(f&&await twice(ar('نقل المريض من السرير ','Transfer patient from bed ')+p.bed)){const x=await fn('requestTransfer',{department,bed:p.bed,token:p.token,to:f.get('to')});if(x)showToast(ar('أُرسل طلب النقل','Transfer requested'),'success')}
+}
+async function loadTransfers(){
+ const el=$('transfer-list');el.replaceChildren();if(!allowed(true)||!callFn)return;const x=await fn('listTransfers',{department});if(!x)return;
+ const c=document.createElement('div');c.className='theme-card border rounded-2xl p-4 space-y-2';c.innerHTML='<h3>'+ar('طلبات نقل المرضى','Transfer requests')+'</h3>';el.append(c);
+ for(const tr of x.items||[]){const row=document.createElement('div');row.className='theme-subtle rounded-xl border p-3';row.textContent=tr.from+' → '+tr.to+' • '+tr.bed+' • '+tr.status;
+ if(tr.to===department&&tr.status==='pending'){cardButton(row,ar('قبول النقل','Accept transfer'),async()=>{const f=await ask(ar('اختر السرير المتاح','Select available bed'),'<select name="bed">'+Object.keys(beds).filter(b=>!state.patients[b]).map(b=>'<option>'+esc(b)+'</option>').join('')+'</select>',ar('قبول','Accept'));if(f&&await twice(ar('قبول نقل المريض','Accept patient transfer'))){if(await fn('acceptTransfer',{id:tr.id,department,bed:f.get('bed')}))loadTransfers()}})}
+ if(tr.from===department&&tr.status==='pending')cardButton(row,ar('إلغاء الطلب','Cancel request'),async()=>{if(await fn('cancelTransfer',{id:tr.id,department}))loadTransfers()});c.append(row)}
+ if(!(x.items||[]).length)c.append(document.createTextNode(ar('لا توجد طلبات نقل','No transfers')));
+}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});
+app.installApp=async()=>{if(installPrompt){await installPrompt.prompt();installPrompt=null}else await ask(ar('تثبيت التطبيق','Install app'),'<p>'+ar('في الآيفون: افتح الموقع في Safari، اضغط مشاركة ثم إضافة إلى الشاشة الرئيسية. في أندرويد أو الكمبيوتر: افتح قائمة المتصفح واختر تثبيت التطبيق.','On iPhone, open in Safari → Share → Add to Home Screen. On Android or desktop, use the browser install option.')+'</p>',ar('تم','Done'))};
+if('serviceWorker' in navigator&&location.protocol.startsWith('https'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 
     ['click','touchstart','keydown'].forEach(e => document.addEventListener(e, () => { if (state.loggedIn) lockSec = 120; }, { passive: true }));
 
